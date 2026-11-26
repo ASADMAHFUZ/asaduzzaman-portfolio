@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { navigateTo } from '../lib/navigate';
 import {
   FILTERS,
   PAGE_SIZE,
@@ -9,9 +10,10 @@ import {
 import { BehanceIcon, FigmaIcon, GlobeIcon, NextIcon, PrevIcon } from './icons';
 
 const LINK_META = [
-  { key: 'figma', label: 'Figma', Icon: FigmaIcon },
   { key: 'behance', label: 'Behance', Icon: BehanceIcon },
+  { key: 'figma', label: 'Figma', Icon: FigmaIcon },
   { key: 'website', label: 'Website', Icon: GlobeIcon },
+  { key: 'caseStudy', label: 'Case study', Icon: GlobeIcon },
 ];
 
 function resolveProjectLink(project, key) {
@@ -23,11 +25,16 @@ function resolveProjectLink(project, key) {
 
 function openUrl(url) {
   if (!url) return;
+  if (url.startsWith('/')) {
+    navigateTo(url);
+    return;
+  }
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 function ProjectCard({ project, index, activeFilter }) {
   const [entered, setEntered] = useState(false);
+  const caseStudyUrl = project.links?.caseStudy || '';
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setEntered(true));
@@ -52,6 +59,10 @@ function ProjectCard({ project, index, activeFilter }) {
         opacity: entered ? 1 : 0,
         transform: entered ? 'none' : 'translateY(30px)',
         transition: 'opacity .4s ease, transform .4s ease',
+        cursor: caseStudyUrl ? 'pointer' : undefined,
+      }}
+      onClick={() => {
+        if (caseStudyUrl) navigateTo(caseStudyUrl);
       }}
     >
       <div className="h-full p-[1px] rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.03] group-hover:from-[#FF8D5E]/40 group-hover:to-[#FF6B6B]/30 transition-all duration-500">

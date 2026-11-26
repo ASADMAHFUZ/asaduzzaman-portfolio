@@ -3,8 +3,8 @@ import { MenuIcon } from './icons';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'Skills' },
+  { id: 'skills', label: 'Tools' },
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'contact', label: 'Contact' },
 ];

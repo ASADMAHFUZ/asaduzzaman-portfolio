@@ -1,6 +1,7 @@
 export const SKILLS = [
   { name: "Figma", src: "/images/figma.6d44bc87.png" },
   { name: "Adobe XD", src: "/images/adobe_XD.131edd85.png" },
+  { name: "Miro", src: "/images/miro.svg" },
   { name: "Framer", src: "/images/framer.9a369b4f.png" },
   { name: "Illustrator", src: "/images/illustrator.d523d72f.png" },
   { name: "Photoshop", src: "/images/photoshop.5b7ae060.png" },
@@ -12,5 +13,6 @@ export const SKILLS = [
   { name: "Gemini", kind: "gemini" },
   { name: "Perplexity", kind: "perplexity" },
   { name: "Lovable AI", src: "/images/lovable.svg" },
-  { name: "Miro", src: "/images/miro.svg" },
+  { name: "Notion", src: "/images/notion.png" },
+  { name: "NotebookLM", src: "/images/notebooklm.png" },
 ];

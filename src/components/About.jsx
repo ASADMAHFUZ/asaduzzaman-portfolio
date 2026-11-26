@@ -1,4 +1,5 @@
 import { SERVICES } from '../data/services';
+import { navigateTo } from '../lib/navigate';
 import { SERVICE_ICONS } from './icons';
 
 export default function About() {
@@ -12,7 +13,16 @@ export default function About() {
             {SERVICES.map((service) => {
               const Icon = SERVICE_ICONS[service.icon];
               return (
-                <div key={service.title} className="service-card group relative reveal from-scale h-full">
+                <a
+                  key={service.title}
+                  href={`/services/${service.slug}`}
+                  aria-label={`${service.title} details`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    navigateTo(`/services/${service.slug}`);
+                  }}
+                  className="service-card group relative reveal from-scale h-full block no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8D5E]"
+                >
                   <div className="p-[1px] rounded-2xl bg-gradient-to-br from-white/10 to-white/5 group-hover:from-[#FF8D5E]/50 group-hover:to-[#FF6B6B]/50 transition-all duration-500 h-full">
                     <div className="bg-[#1a1c1e] rounded-2xl p-6 h-full text-center relative overflow-hidden flex flex-col">
                       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-[2px] bg-gradient-to-r from-[#FF8D5E] to-[#FF6B6B] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -23,9 +33,12 @@ export default function About() {
                         {service.title}
                       </h4>
                       <p className="text-gray-500 text-sm leading-relaxed">{service.description}</p>
+                      <span className="mt-4 text-xs font-medium text-[#FF8D5E] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        View details
+                      </span>
                     </div>
                   </div>
-                </div>
+                </a>
               );
             })}
           </div>

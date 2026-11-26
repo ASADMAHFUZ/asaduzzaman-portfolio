@@ -2,3 +2,7 @@
 @import "./styles/custom.css";
 @import "./styles/contact.css";
 @import "./styles/footer.css";
+
+body.loggistick-body {
+  background: #0a0a0a;
+}

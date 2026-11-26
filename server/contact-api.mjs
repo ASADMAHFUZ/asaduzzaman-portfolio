@@ -1,12 +1,13 @@
 import http from "node:http";
-import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadEnvFile, readContactPayload, sendToInbox } from "./mailer.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const PORT = Number(process.env.CONTACT_PORT) || 5501;
-const CONTACT_EMAIL = "mdasadujjaman101@gmail.com";
+
+loadEnvFile(ROOT);
 
 function sendJson(res, status, data) {
   const body = JSON.stringify(data);
@@ -28,94 +29,37 @@ function readBody(req) {
   });
 }
 
-function saveLocalCopy(payload) {
-  const dir = path.join(ROOT, "inbox");
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, "messages.json");
-  let list = [];
-  if (fs.existsSync(file)) {
-    try {
-      list = JSON.parse(fs.readFileSync(file, "utf8"));
-    } catch {
-      list = [];
-    }
-  }
-  list.unshift({ ...payload, receivedAt: new Date().toISOString() });
-  fs.writeFileSync(file, JSON.stringify(list, null, 2));
-}
-
-async function forwardToFormSubmit(payload) {
-  const body = new URLSearchParams();
-  body.set("name", payload.name);
-  body.set("email", payload.email);
-  body.set("message", payload.message);
-  body.set("_replyto", payload.email);
-  body.set("_subject", payload.subject || `Portfolio message from ${payload.name}`);
-  body.set("_template", "table");
-  body.set("_captcha", "false");
-
-  const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/x-www-form-urlencoded",
-      Origin: "http://127.0.0.1:5500",
-      Referer: "http://127.0.0.1:5500/",
-    },
-    body: body.toString(),
-  });
-
-  const data = await response.json().catch(() => ({}));
-  return { ok: response.ok, data };
-}
-
 async function handleContact(req, res) {
   try {
+    loadEnvFile(ROOT);
     const raw = await readBody(req);
     const payload = JSON.parse(raw || "{}");
-    const name = String(payload.name || "").trim();
-    const email = String(payload.email || "").trim();
-    const subject = String(payload.subject || "").trim();
-    const message = String(payload.message || "").trim();
+    const parsed = readContactPayload(payload);
 
-    if (!name || !email || !message) {
-      return sendJson(res, 400, { success: false, error: "Name, email, and message are required." });
+    if (!parsed.ok) {
+      return sendJson(res, 400, { success: false, error: parsed.error });
+    }
+    if (parsed.spam) {
+      return sendJson(res, 200, { success: true, message: "Message sent." });
     }
 
-    saveLocalCopy({ name, email, subject, message });
-
-    const result = await forwardToFormSubmit({ name, email, subject, message });
-    const successFlag = result.data.success === true || result.data.success === "true";
-    const activation =
-      typeof result.data.message === "string" &&
-      result.data.message.toLowerCase().includes("activation");
-
-    if (successFlag) {
-      return sendJson(res, 200, {
-        success: true,
-        message: "Message sent successfully to your email.",
-      });
-    }
-
-    if (activation) {
-      return sendJson(res, 200, {
-        success: false,
-        activation: true,
-        message:
-          "FormSubmit sent an activation email to mdasadujjaman101@gmail.com. Open Gmail, click Activate Form, then submit again.",
-        savedLocally: true,
-      });
-    }
-
+    await sendToInbox(parsed.data);
     return sendJson(res, 200, {
-      success: false,
-      message: result.data.message || "Email provider rejected the message.",
-      savedLocally: true,
+      success: true,
+      message: "Message sent.",
     });
   } catch (error) {
+    if (error.code === "NO_MAIL_SETUP") {
+      console.error(error.message);
+      return sendJson(res, 503, {
+        success: false,
+        error: "The contact form is not connected to Gmail yet.",
+      });
+    }
+    console.error(error);
     return sendJson(res, 500, {
       success: false,
-      error: error.message || "Server error while sending message.",
+      error: "Could not send the message. Please try again.",
     });
   }
 }

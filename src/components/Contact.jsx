@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Behance, Dribbble, EmailIcon, Facebook, LinkedIn, LocationIcon, PhoneIcon, SendIcon } from './icons';
 import DinoGame from './DinoGame';
-import { CONTACT_EMAIL, sendContactMessage } from '../lib/sendContact';
+import { sendContactMessage } from '../lib/sendContact';
 
 const fieldChecks = {
   name: (value) => (!value.trim() ? 'Please input your name!' : ''),
@@ -27,16 +27,6 @@ export default function Contact({ showToast }) {
     input?.classList.toggle('is-invalid', Boolean(message));
   };
 
-  const openMailBackup = (payload) => {
-    const mailSubject = encodeURIComponent(
-      payload.subject || `Portfolio message from ${payload.name}`,
-    );
-    const mailBody = encodeURIComponent(
-      `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`,
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
-  };
-
   const onSubmit = async (event) => {
     event.preventDefault();
 
@@ -59,6 +49,7 @@ export default function Contact({ showToast }) {
       email: email.trim(),
       subject: subject.trim(),
       message: message.trim(),
+      _honey: formRef.current?.querySelector('[name="_honey"]')?.value ?? '',
     };
 
     setSending(true);
@@ -66,27 +57,17 @@ export default function Contact({ showToast }) {
       const data = await sendContactMessage(payload);
 
       if (data.success) {
-        showToast('success', 'Message sent! Check mdasadujjaman101@gmail.com');
+        showToast('success', 'Message sent. I will reply soon.');
         formRef.current?.reset();
         setErrors({ name: '', email: '', message: '' });
         [nameRef, emailRef, messageRef].forEach((ref) =>
           ref.current?.classList.remove('is-invalid'),
         );
-      } else if (data.activation) {
-        showToast(
-          'error',
-          data.message || 'Activate FormSubmit from your Gmail first, then try again.',
-        );
       } else {
-        showToast(
-          'error',
-          data.message || 'Could not send message. Opening your mail app as backup...',
-        );
-        setTimeout(() => openMailBackup(payload), 900);
+        showToast('error', data.message || 'Could not send the message. Please try again.');
       }
     } catch {
-      showToast('error', 'Could not send message. Opening your mail app as backup...');
-      setTimeout(() => openMailBackup(payload), 900);
+      showToast('error', 'Could not send the message. Please try again.');
     } finally {
       setSending(false);
     }

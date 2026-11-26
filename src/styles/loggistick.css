@@ -1,0 +1,754 @@
+.loggistick-page {
+  --lg-bg: #0a0a0a;
+  --lg-fg: #f7f5ef;
+  --lg-muted: #7d7a74;
+  --lg-secondary: #bbb8b1;
+  --lg-accent: #ff633f;
+  --lg-surface-1: #111111;
+  --lg-surface-2: #181818;
+  --lg-border: rgba(255, 255, 255, 0.08);
+  --lg-border-strong: rgba(255, 255, 255, 0.09);
+
+  min-height: 100vh;
+  background: var(--lg-bg);
+  color: var(--lg-fg);
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+.loggistick-page * {
+  box-sizing: border-box;
+}
+
+.loggistick-page .mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.loggistick-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.loggistick-page .lg-container {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.loggistick-page .lg-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  border-bottom: 1px solid var(--lg-border);
+  background: rgba(10, 10, 10, 0.86);
+  backdrop-filter: blur(12px);
+}
+
+.loggistick-page .lg-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.loggistick-page .lg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.loggistick-page .lg-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.loggistick-page .lg-menu-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lg-fg);
+  cursor: pointer;
+}
+
+.loggistick-page .lg-hero-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.loggistick-page .lg-hero-glow::before {
+  content: '';
+  position: absolute;
+  inset: -20% 10% auto;
+  height: 28rem;
+  background: radial-gradient(ellipse at center, rgba(255, 99, 63, 0.16), transparent 65%);
+  pointer-events: none;
+}
+
+.loggistick-page .lg-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.loggistick-page .lg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--lg-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--lg-secondary);
+  font-size: 0.875rem;
+}
+
+.loggistick-page .lg-type {
+  color: var(--lg-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.loggistick-page .lg-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.loggistick-page .lg-subtitle {
+  margin: 0.85rem 0 0;
+  color: var(--lg-secondary);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 500;
+}
+
+.loggistick-page .lg-summary {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  color: var(--lg-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.loggistick-page .lg-link-cards {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .loggistick-page .lg-link-cards {
+    grid-template-columns: 1fr 1fr;
+    max-width: 56rem;
+  }
+}
+
+.loggistick-page .lg-link-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-1);
+}
+
+.loggistick-page .lg-link-label {
+  margin: 0 0 0.55rem;
+  color: var(--lg-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.loggistick-page .lg-link-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.loggistick-page .lg-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--lg-muted);
+}
+
+.loggistick-page .lg-link-detail {
+  margin: 0.35rem 0 0;
+  color: var(--lg-muted);
+  font-size: 0.9rem;
+}
+
+.loggistick-page .lg-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-2);
+  color: var(--lg-secondary);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.loggistick-page .lg-read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  color: var(--lg-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.loggistick-page .lg-toc {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--lg-border-strong);
+}
+
+.loggistick-page .lg-toc-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.loggistick-page .lg-toc-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loggistick-page .lg-toc-list a {
+  color: var(--lg-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.loggistick-page .lg-toc-list a:hover,
+.loggistick-page .lg-toc-list a.is-active {
+  color: var(--lg-fg);
+}
+
+.loggistick-page .lg-toc-list .is-nested {
+  padding-left: 1.1rem;
+}
+
+.loggistick-page .lg-outcome {
+  margin-top: 2.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.loggistick-page .lg-outcome-label {
+  margin: 0 0 0.75rem;
+  color: var(--lg-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.loggistick-page .lg-outcome-body {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 40rem;
+  color: var(--lg-fg);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.loggistick-page .lg-section {
+  scroll-margin-top: 7rem;
+  padding-top: 2.5rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--lg-border-strong);
+}
+
+.loggistick-page .lg-kicker {
+  margin: 0 0 1rem;
+  color: var(--lg-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.loggistick-page .lg-section h2 {
+  margin: 0.75rem 0 0;
+  max-width: 48rem;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.loggistick-page .lg-section h3 {
+  margin: 1.75rem 0 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.loggistick-page .lg-section p {
+  max-width: 48rem;
+  margin: 0.85rem 0 0;
+  color: var(--lg-secondary);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.loggistick-page .lg-arch-list {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--lg-border);
+}
+
+.loggistick-page .lg-arch-list li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--lg-border);
+  color: var(--lg-secondary);
+  line-height: 1.55;
+}
+
+.loggistick-page .lg-arch-list li:last-child {
+  border-bottom: 0;
+}
+
+.loggistick-page .lg-arch-list .num {
+  color: var(--lg-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.loggistick-page .lg-hld-shell {
+  margin-top: 1.75rem;
+  border: 1px solid var(--lg-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%), var(--lg-surface-1);
+}
+
+.loggistick-page .lg-hld-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--lg-border);
+}
+
+.loggistick-page .lg-sync-badges {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.loggistick-page .lg-sync-badges span {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--lg-border);
+  color: var(--lg-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.loggistick-page .lg-hld-hint {
+  color: var(--lg-muted);
+  font-size: 0.82rem;
+}
+
+.loggistick-page .lg-hld-grid {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+@media (min-width: 900px) {
+  .loggistick-page .lg-hld-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.loggistick-page .lg-layer {
+  margin-bottom: 0.85rem;
+}
+
+.loggistick-page .lg-layer-name {
+  margin: 0 0 0.45rem;
+  color: var(--lg-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.loggistick-page .lg-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.loggistick-page .lg-node {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-width: 9.5rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-2);
+  color: var(--lg-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.loggistick-page .lg-node strong {
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--lg-fg);
+}
+
+.loggistick-page .lg-node span {
+  font-size: 0.72rem;
+  color: var(--lg-muted);
+}
+
+.loggistick-page .lg-node.is-active {
+  border-color: var(--lg-accent);
+  background: rgba(255, 99, 63, 0.1);
+  color: var(--lg-fg);
+}
+
+.loggistick-page .lg-node.is-connected {
+  border-color: rgba(255, 99, 63, 0.45);
+}
+
+.loggistick-page .lg-detail {
+  padding: 1rem;
+  border: 1px solid var(--lg-border);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.loggistick-page .lg-detail h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.loggistick-page .lg-detail .stack {
+  margin: 0.35rem 0 0;
+  color: var(--lg-muted);
+  font-size: 0.78rem;
+}
+
+.loggistick-page .lg-detail .desc {
+  margin: 0.75rem 0 0;
+  color: var(--lg-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.loggistick-page .lg-connections {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loggistick-page .lg-connections li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--lg-border);
+}
+
+.loggistick-page .lg-connections button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.loggistick-page .lg-connections .target {
+  font-weight: 650;
+  color: var(--lg-fg);
+}
+
+.loggistick-page .lg-connections .via {
+  margin-top: 0.2rem;
+  color: var(--lg-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.loggistick-page .lg-connections .note {
+  margin-top: 0.25rem;
+  color: var(--lg-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.loggistick-page .lg-flow-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+}
+
+.loggistick-page .lg-flow-tabs button {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: var(--lg-secondary);
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.loggistick-page .lg-flow-tabs button.is-active {
+  border-color: var(--lg-accent);
+  background: rgba(255, 99, 63, 0.1);
+  color: var(--lg-fg);
+}
+
+.loggistick-page .lg-steps {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loggistick-page .lg-steps li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--lg-border);
+  color: var(--lg-secondary);
+  line-height: 1.55;
+}
+
+.loggistick-page .lg-steps .step-num {
+  color: var(--lg-accent);
+  font-weight: 700;
+}
+
+.loggistick-page .lg-bullet-list {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loggistick-page .lg-bullet-list li {
+  position: relative;
+  padding: 0.7rem 0 0.7rem 1.1rem;
+  border-top: 1px solid var(--lg-border);
+  color: var(--lg-secondary);
+  line-height: 1.55;
+}
+
+.loggistick-page .lg-bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--lg-accent);
+}
+
+.loggistick-page .lg-decisions {
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.loggistick-page .lg-decision {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-1);
+}
+
+@media (min-width: 800px) {
+  .loggistick-page .lg-decision {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.loggistick-page .lg-decision .label {
+  margin: 0 0 0.45rem;
+  color: var(--lg-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.loggistick-page .lg-decision .num {
+  color: var(--lg-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.loggistick-page .lg-decision p {
+  margin: 0;
+  color: var(--lg-secondary);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.loggistick-page .lg-decision h3 {
+  margin: 0.35rem 0 0.55rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.loggistick-page .lg-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.loggistick-page .lg-stack span {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-2);
+  color: var(--lg-secondary);
+  font-size: 0.85rem;
+}
+
+.loggistick-page .lg-footer {
+  margin-top: 4rem;
+  padding: 2rem 0 6rem;
+  border-top: 1px solid var(--lg-border-strong);
+  color: var(--lg-muted);
+  font-size: 0.9rem;
+}
+
+.loggistick-page .lg-ask-ai {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+  border: 1px solid rgba(255, 99, 63, 0.45);
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.92);
+  color: var(--lg-fg);
+  box-shadow: 0 0 0 1px rgba(255, 99, 63, 0.08), 0 10px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.loggistick-page .lg-ask-ai .spark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff6b8a, #8b5cf6 55%, #ff633f);
+  font-size: 0.95rem;
+}
+
+.loggistick-page .lg-ask-ai .ask-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.loggistick-page .lg-ask-ai strong {
+  font-size: 0.88rem;
+}
+
+.loggistick-page .lg-ask-ai small {
+  color: var(--lg-muted);
+  font-size: 0.72rem;
+}
+
+.loggistick-page .lg-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lg-muted);
+  font-size: 0.9rem;
+}
+
+.loggistick-page .lg-breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.loggistick-page .lg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  color: var(--lg-secondary);
+  font-size: 0.92rem;
+}
+
+.loggistick-page .lg-divider {
+  margin: 1.5rem 0 2rem;
+  border: 0;
+  border-top: 1px solid var(--lg-border-strong);
+}
+
+@keyframes lg-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.loggistick-page .lg-fade {
+  animation: lg-fade-in 0.35s ease;
+}

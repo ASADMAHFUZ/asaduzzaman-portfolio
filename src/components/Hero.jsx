@@ -259,7 +259,7 @@ export default function Hero({ onNavClick }) {
 
       <div className="w-full flex justify-center pt-1 sm:pt-2 pb-1 sm:pb-2 z-10 shrink-0">
         <a
-          aria-label="Scroll down to About section"
+          aria-label="Scroll down to Skills section"
           className="group flex flex-col items-center gap-1 sm:gap-1.5 text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer"
           href="#about"
           onClick={(e) => {

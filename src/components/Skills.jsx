@@ -1,6 +1,6 @@
 import { SKILLS } from '../data/skills';
 
-function SkillVisual({ skill }) {
+export function SkillVisual({ skill }) {
   const wrapClass =
     'w-full h-full object-contain filter group-hover:brightness-110 transition-all duration-300';
 
@@ -63,13 +63,13 @@ export default function Skills() {
       id="skills"
       className="bg-[#1e2024] w-full flex items-center justify-center py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8"
     >
-      <div className="w-full max-w-6xl mx-auto text-center">
+      <div className="w-full max-w-7xl mx-auto text-center">
         <div className="reveal">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-3">
             <span className="bg-gradient-to-r from-[#FF8D5E] to-[#FF6B6B] bg-clip-text text-transparent">
               Working
             </span>{' '}
-            <span className="text-white">Skills</span>
+            <span className="text-white">Tools</span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#FF8D5E] to-[#FF6B6B] rounded-full mb-6 mx-auto" />
           <p className="text-gray-400 text-base md:text-lg mb-16 max-w-md mx-auto">
@@ -77,7 +77,7 @@ export default function Skills() {
           </p>
         </div>
         <div
-          className="grid max-w-6xl mx-auto gap-3 sm:gap-4 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7"
+          className="grid max-w-7xl mx-auto gap-3 sm:gap-4 md:gap-5 xl:gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-8"
           id="skill-list"
         >
           {SKILLS.map((skill) => (
