@@ -50,13 +50,6 @@ export default function ServicePage({ slug }) {
           >
             ← Back
           </a>
-          <a
-            href="/#contact"
-            onClick={(event) => go(event, '/#contact')}
-            className="text-sm font-medium px-4 py-2 rounded-full bg-gradient-to-r from-[#FF8D5E] to-[#FF6B6B] text-white"
-          >
-            Start a project
-          </a>
         </div>
       </header>
 

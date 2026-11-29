@@ -10,10 +10,10 @@ import {
 import { BehanceIcon, FigmaIcon, GlobeIcon, NextIcon, PrevIcon } from './icons';
 
 const LINK_META = [
-  { key: 'behance', label: 'Behance', Icon: BehanceIcon },
-  { key: 'figma', label: 'Figma', Icon: FigmaIcon },
   { key: 'website', label: 'Website', Icon: GlobeIcon },
   { key: 'caseStudy', label: 'Case study', Icon: GlobeIcon },
+  { key: 'figma', label: 'Figma', Icon: FigmaIcon },
+  { key: 'behance', label: 'Behance', Icon: BehanceIcon },
 ];
 
 function resolveProjectLink(project, key) {
@@ -49,6 +49,11 @@ function ProjectCard({ project, index, activeFilter }) {
     .join(' ');
 
   const badge = getProjectBadge(project, activeFilter);
+  const primaryUrl =
+    resolveProjectLink(project, 'website') ||
+    resolveProjectLink(project, 'caseStudy') ||
+    resolveProjectLink(project, 'figma') ||
+    resolveProjectLink(project, 'behance');
 
   return (
     <article
@@ -81,7 +86,16 @@ function ProjectCard({ project, index, activeFilter }) {
                 {badge}
               </span>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+            <div
+              className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center${
+                primaryUrl ? ' cursor-pointer' : ''
+              }`}
+              onClick={(event) => {
+                if (!primaryUrl) return;
+                event.stopPropagation();
+                openUrl(primaryUrl);
+              }}
+            >
               <div className="flex items-center gap-3 translate-y-5 group-hover:translate-y-0 transition-transform duration-300 ease-out">
                 {LINK_META.map((meta) => {
                   const url = resolveProjectLink(project, meta.key);

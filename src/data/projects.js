@@ -40,28 +40,14 @@ export function getProjectBadge(project, activeFilter = "All") {
 export const PROJECTS = [
   {
     id: 9,
-    title: "Black Jack Tracking",
-    subtitle: "Snow removal · Operator & customer",
-    description: "Route tracking mobile app",
-    productType: "app",
-    categories: ["Mobile App Design"],
-    image: "/vanja/onboard-1.png",
-    links: {
-      caseStudy: "/projects/vanja",
-      figma:
-        "https://www.figma.com/design/LuUDaxv2qYR01QBlguNEqi/Vanja---Snow-Removal-App?node-id=170-21172&m=dev",
-    },
-  },
-  {
-    id: 8,
-    title: "Loggistick",
-    subtitle: "NEMT · Engineering Case Study",
-    description: "Transportation management platform",
+    title: "Auto Plaza",
+    subtitle: "MVP/SaaS · Website / App",
+    description: "E-commerce · AutoPlaza.ch",
     productType: "saas",
     categories: ["Website Design", "Mobile App Design"],
-    image: "/images/careermate.png",
+    image: "/images/autoplaza.jpg",
     links: {
-      caseStudy: "/projects/loggistick",
+      website: "https://autoplaza.ch/",
     },
   },
   {
