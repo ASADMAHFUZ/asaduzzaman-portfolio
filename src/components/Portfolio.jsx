@@ -49,11 +49,6 @@ function ProjectCard({ project, index, activeFilter }) {
     .join(' ');
 
   const badge = getProjectBadge(project, activeFilter);
-  const primaryUrl =
-    resolveProjectLink(project, 'website') ||
-    resolveProjectLink(project, 'caseStudy') ||
-    resolveProjectLink(project, 'figma') ||
-    resolveProjectLink(project, 'behance');
 
   return (
     <article
@@ -64,10 +59,6 @@ function ProjectCard({ project, index, activeFilter }) {
         opacity: entered ? 1 : 0,
         transform: entered ? 'none' : 'translateY(30px)',
         transition: 'opacity .4s ease, transform .4s ease',
-        cursor: caseStudyUrl ? 'pointer' : undefined,
-      }}
-      onClick={() => {
-        if (caseStudyUrl) navigateTo(caseStudyUrl);
       }}
     >
       <div className="h-full p-[1px] rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.03] group-hover:from-[#FF8D5E]/40 group-hover:to-[#FF6B6B]/30 transition-all duration-500">
@@ -87,17 +78,12 @@ function ProjectCard({ project, index, activeFilter }) {
               </span>
             </div>
             <div
-              className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center${
-                primaryUrl ? ' cursor-pointer' : ''
-              }`}
-              onClick={(event) => {
-                if (!primaryUrl) return;
-                event.stopPropagation();
-                openUrl(primaryUrl);
-              }}
+              className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center"
+              onClick={(event) => event.stopPropagation()}
             >
               <div className="flex items-center gap-3 translate-y-5 group-hover:translate-y-0 transition-transform duration-300 ease-out">
                 {LINK_META.map((meta) => {
+                  if (meta.key === 'caseStudy') return null;
                   const url = resolveProjectLink(project, meta.key);
                   if (!url) return null;
                   const Icon = meta.Icon;
@@ -120,7 +106,12 @@ function ProjectCard({ project, index, activeFilter }) {
               </div>
             </div>
           </div>
-          <div className="p-5 relative flex-1 flex flex-col">
+          <div
+            className={`p-5 relative flex-1 flex flex-col${caseStudyUrl ? ' cursor-pointer' : ''}`}
+            onClick={() => {
+              if (caseStudyUrl) navigateTo(caseStudyUrl);
+            }}
+          >
             <div className="absolute top-0 left-5 right-5 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -187,7 +178,7 @@ export default function Portfolio() {
           </h1>
           <div className="w-20 h-1 bg-gradient-to-r from-[#FF8D5E] to-[#FF6B6B] rounded-full mx-auto mb-5" />
           <p className="text-gray-500 max-w-lg mx-auto text-base">
-            A curated collection of my design work across web, mobile, gaming, and 3D
+            A curated collection of my design work across web, mobile, and gaming
           </p>
         </div>
         <div id="filters" className="flex flex-wrap justify-center gap-2.5 mb-14">

@@ -3,6 +3,7 @@ import { getPath } from './lib/navigate';
 import HomePage from './pages/HomePage';
 import LoggistickPage from './pages/LoggistickPage';
 import ServicePage from './pages/ServicePage';
+import ProjectPage from './pages/ProjectPage';
 import VanjaPage from './pages/VanjaPage';
 
 export default function App() {
@@ -20,6 +21,10 @@ export default function App() {
 
   if (path === '/projects/vanja') {
     return <VanjaPage />;
+  }
+
+  if (path.startsWith('/projects/')) {
+    return <ProjectPage path={path} />;
   }
 
   if (path.startsWith('/services/')) {
