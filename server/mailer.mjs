@@ -4,6 +4,33 @@ import nodemailer from "nodemailer";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function buildHtml({ name, email, subject, message }) {
+  const row = (label, value) => `
+    <tr>
+      <td style="padding:10px 14px;width:110px;color:#8a8f98;font-size:13px;vertical-align:top;border-bottom:1px solid #eee;">${label}</td>
+      <td style="padding:10px 14px;color:#1a1d21;font-size:15px;border-bottom:1px solid #eee;">${value}</td>
+    </tr>`;
+  return `
+  <div style="font-family:Arial,Helvetica,sans-serif;background:#f4f4f6;padding:24px;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e6e6ea;">
+      <div style="background:linear-gradient(135deg,#FF8D5E,#FF6B6B);padding:18px 22px;color:#ffffff;">
+        <div style="font-size:13px;opacity:.9;">New message from your portfolio</div>
+        <div style="font-size:20px;font-weight:bold;margin-top:4px;">${escapeHtml(subject || "No subject")}</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;">
+        ${row("Name", escapeHtml(name))}
+        ${row("Email", `<a href="mailto:${escapeHtml(email)}" style="color:#FF6B6B;">${escapeHtml(email)}</a>`)}
+        ${row("Subject", escapeHtml(subject || "—"))}
+        ${row("Details", escapeHtml(message).replace(/\n/g, "<br>"))}
+      </table>
+      <div style="padding:14px 22px;color:#8a8f98;font-size:12px;">Hit Reply to answer ${escapeHtml(name)} directly.</div>
+    </div>
+  </div>`;
+}
+
 export function loadEnvFile(root) {
   const file = path.join(root, ".env");
   if (!fs.existsSync(file)) return;
@@ -77,11 +104,11 @@ export async function sendToInbox(payload) {
     text: [
       `Name: ${payload.name}`,
       `Email: ${payload.email}`,
-      payload.subject ? `Subject: ${payload.subject}` : "",
+      `Subject: ${payload.subject || "-"}`,
       "",
+      "Details:",
       payload.message,
-    ]
-      .filter((line) => line !== "")
-      .join("\n"),
+    ].join("\n"),
+    html: buildHtml(payload),
   });
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const SECTIONS = ['home', 'about', 'skills', 'portfolio', 'contact'];
+const SECTIONS = ['home', 'about', 'portfolio', 'contact'];
 
 export function useScrollSpy() {
   const [activeNav, setActiveNavState] = useState('home');

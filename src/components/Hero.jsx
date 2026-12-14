@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import SwipeImage from './SwipeImage';
 import { Behance, Download, Dribbble, Facebook, LinkedIn } from './icons';
 
 const RESUME_FILE = '/resume.pdf';
@@ -192,9 +193,6 @@ export default function Hero({ onNavClick }) {
             </div>
 
             <div className="flex items-center gap-2.5 sm:gap-3 pt-2 sm:pt-3 justify-center lg:justify-start flex-wrap">
-              <span className="text-xs uppercase tracking-wider text-gray-500 font-medium hidden sm:inline-block mr-1">
-                Follow:
-              </span>
               {SOCIAL.map(({ title, href, Icon }) => (
                 <a
                   key={title}
@@ -228,7 +226,7 @@ export default function Hero({ onNavClick }) {
                       'linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 98%)',
                   }}
                 >
-                  <img
+                  <SwipeImage
                     alt="Md. Asadujjaman Mahfuz - UX/UI Designer"
                     width="900"
                     height="1000"

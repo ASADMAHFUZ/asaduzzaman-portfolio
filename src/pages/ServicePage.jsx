@@ -91,19 +91,23 @@ export default function ServicePage({ slug }) {
         {relatedTools.length > 0 && (
           <section className="mt-14">
             <div className="flex items-end justify-between gap-4 mb-5">
-              <h2 className="text-2xl font-semibold">Related tools</h2>
+              <h2 className="text-2xl font-semibold">Using tools</h2>
               <span className="hidden sm:block h-px flex-1 ml-4 bg-gradient-to-r from-white/15 to-transparent" />
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
               {relatedTools.map((skill) => (
-                <div
-                  key={skill.name}
-                  className="flex items-center gap-3 rounded-2xl border border-white/8 bg-[#212428] px-3 py-3"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center">
-                    <SkillVisual skill={skill} />
-                  </span>
-                  <span className="text-sm font-medium text-white leading-snug">{skill.name}</span>
+                <div key={skill.name} className="group relative">
+                  <div className="relative p-[1px] rounded-xl bg-gradient-to-br from-white/10 to-white/5 hover:from-[#FF8D5E]/50 hover:to-[#FF6B6B]/50 transition-all duration-300">
+                    <div className="flex flex-col items-center space-y-3 sm:space-y-4 bg-[#1e2024] p-4 sm:p-5 w-full rounded-xl">
+                      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2px] bg-gradient-to-r from-[#FF8D5E] to-[#FF6B6B] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="w-10 h-10 md:w-14 md:h-14 flex items-center justify-center">
+                        <SkillVisual skill={skill} />
+                      </div>
+                      <h3 className="text-gray-400 text-xs md:text-sm font-medium text-center group-hover:bg-gradient-to-r group-hover:from-[#FF8D5E] group-hover:to-[#FF6B6B] group-hover:bg-clip-text group-hover:text-transparent transition-colors duration-300">
+                        {skill.name}
+                      </h3>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

@@ -5,7 +5,6 @@ import Footer from '../components/Footer';
 import Hero from '../components/Hero';
 import Navbar from '../components/Navbar';
 import Portfolio from '../components/Portfolio';
-import Skills from '../components/Skills';
 import Toast from '../components/Toast';
 import { useClickSound } from '../hooks/useClickSound';
 import { useReveal } from '../hooks/useReveal';
@@ -60,7 +59,6 @@ export default function HomePage() {
         <div className="overflow-x-hidden">
           <Hero onNavClick={onNavClick} />
           <About />
-          <Skills />
           <Portfolio />
           <Contact showToast={showToast} />
           <Footer />
