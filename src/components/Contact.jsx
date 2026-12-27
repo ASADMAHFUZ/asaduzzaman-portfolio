@@ -13,10 +13,10 @@ const fieldChecks = {
   message: (value) => (!value.trim() ? 'Please input your message!' : ''),
 };
 
-export default function Contact({ showToast }) {
+export default function Contact() {
   const formRef = useRef(null);
   const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(null);
+  const [note, setNote] = useState(null);
   const [errors, setErrors] = useState({ name: '', email: '', message: '' });
   const nameRef = useRef(null);
   const emailRef = useRef(null);
@@ -54,22 +54,22 @@ export default function Contact({ showToast }) {
     };
 
     setSending(true);
+    setNote(null);
     try {
       const data = await sendContactMessage(payload);
 
       if (data.success) {
-        showToast('success', 'Message sent. I will reply soon.');
-        setSent({ name: payload.name, email: payload.email, subject: payload.subject, message: payload.message });
+        setNote({ type: 'success', text: 'Your message has been sent successfully. I’ll get back to you soon.' });
         formRef.current?.reset();
         setErrors({ name: '', email: '', message: '' });
         [nameRef, emailRef, messageRef].forEach((ref) =>
           ref.current?.classList.remove('is-invalid'),
         );
       } else {
-        showToast('error', data.message || 'Could not send the message. Please try again.');
+        setNote({ type: 'error', text: data.message || 'Could not send the message. Please try again.' });
       }
     } catch {
-      showToast('error', 'Could not send the message. Please try again.');
+      setNote({ type: 'error', text: 'Could not send the message. Please try again.' });
     } finally {
       setSending(false);
     }
@@ -204,36 +204,7 @@ export default function Contact({ showToast }) {
           <div className="lg:col-span-3 reveal from-right">
             <div className="p-[1px] rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.03]">
               <div className="bg-[#161618]/80 backdrop-blur-md rounded-2xl p-7 sm:p-8 md:p-10">
-                {sent && (
-                  <div role="status" aria-live="polite">
-                    <div className="flex items-center gap-3 mb-1">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#FF8D5E] to-[#FF6B6B] text-white text-lg font-bold">✓</span>
-                      <h3 className="text-xl font-bold text-white">Message sent</h3>
-                    </div>
-                    <p className="text-gray-500 text-sm mb-6">Thanks! Here is what you sent. I&apos;ll reply to your email within 24 hours.</p>
-                    <dl className="rounded-xl border border-white/[0.08] bg-white/[0.03] divide-y divide-white/[0.06] mb-6">
-                      {[
-                        ['Name', sent.name],
-                        ['Email', sent.email],
-                        ['Subject', sent.subject || '—'],
-                        ['Details', sent.message],
-                      ].map(([label, value]) => (
-                        <div key={label} className="grid grid-cols-[90px_minmax(0,1fr)] gap-3 px-4 py-3">
-                          <dt className="text-gray-500 text-sm">{label}</dt>
-                          <dd className="text-white text-sm whitespace-pre-wrap break-words">{value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <button
-                      type="button"
-                      onClick={() => setSent(null)}
-                      className="px-5 py-3 rounded-xl border border-white/10 text-white font-medium hover:border-[#FF8D5E]/50 transition-colors"
-                    >
-                      Send another message
-                    </button>
-                  </div>
-                )}
-                <div hidden={Boolean(sent)}>
+                <div>
                 <h3 className="text-xl font-bold text-white mb-1">Send a Message</h3>
                 <p className="text-gray-600 text-sm mb-8">Fill in the form below and I&apos;ll respond within 24 hours</p>
                 <form id="contact-form" ref={formRef} noValidate onSubmit={onSubmit}>
@@ -328,6 +299,14 @@ export default function Contact({ showToast }) {
                       {sending ? 'Sending...' : 'Send Message'}
                     </span>
                   </button>
+                  <p className="form-note" role="status" aria-live="polite" data-type={note?.type || undefined}>
+                    {note && (
+                      <>
+                        <span aria-hidden="true">{note.type === 'success' ? '✓' : '!'}</span>
+                        {note.text}
+                      </>
+                    )}
+                  </p>
                 </form>
                 </div>
               </div>
