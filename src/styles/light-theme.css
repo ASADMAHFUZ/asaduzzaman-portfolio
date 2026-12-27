@@ -325,3 +325,19 @@ html.theme-light button[title^="View on"]:hover svg {
   color: #ff8d5e;
   font-weight: 600;
 }
+
+/* Items that turn "white" when their card/link group is hovered: use dark on light */
+html.theme-light .group:hover [class~="group-hover:text-white"] {
+  color: #111827 !important;
+}
+
+/* Active nav item (desktop pill and mobile drawer) stays white on orange */
+html.theme-light .nav-link.is-active:hover .nav-label {
+  color: #ffffff !important;
+}
+
+/* Footer "My Preparation" button: deeper orange so it reads on the light grey bar */
+html.theme-light .footer-prep-btn {
+  color: #d9541e;
+  border-color: rgba(217, 84, 30, 0.55);
+}

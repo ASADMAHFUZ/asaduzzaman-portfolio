@@ -112,7 +112,11 @@ export default function PreparationPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const previousTitle = document.title;
     document.title = 'My Preparation | Md. Asadujjaman Mahfuz';
+    return () => {
+      document.title = previousTitle;
+    };
   }, []);
 
   function lock() {
