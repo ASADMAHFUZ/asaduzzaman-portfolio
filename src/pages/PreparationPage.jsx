@@ -86,23 +86,26 @@ function LoginForm({ onUnlock }) {
 
 function PreparationContent({ onLock }) {
   return (
-    <div className="w-full max-w-3xl">
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-semibold text-white">My Preparation</h1>
+    <div className="fixed inset-0 flex flex-col bg-[#1a1d21]">
+      <div className="flex items-center justify-between gap-4 px-4 py-2 border-b border-[#2d3035] bg-[#212428]">
+        <a href="/" onClick={goHome} className="text-sm text-gray-400 hover:text-[#FF8D5E]">
+          ← Back to portfolio
+        </a>
+        <span className="text-sm font-medium text-white">My Preparation</span>
         <button
           type="button"
           onClick={onLock}
-          className="rounded-full border border-[#ff8d5e]/60 px-4 py-2 text-sm text-[#FF8D5E] hover:bg-[#ff8d5e]/10 cursor-pointer"
+          className="rounded-full border border-[#ff8d5e]/60 px-4 py-1.5 text-sm text-[#FF8D5E] hover:bg-[#ff8d5e]/10 cursor-pointer"
         >
           Sign out
         </button>
       </div>
-      <div className="rounded-2xl border border-dashed border-[#3a3d42] bg-[#212428] p-10 text-center text-gray-400">
-        This page is ready for your preparation content.
-      </div>
-      <a href="/" onClick={goHome} className="inline-block text-sm text-gray-400 hover:text-[#FF8D5E] mt-6">
-        ← Back to portfolio
-      </a>
+      <iframe
+        src="/prep/index.html"
+        title="আসাদ সলিউশন: সরকারি চাকরির প্রস্তুতি"
+        className="flex-1 w-full border-0 bg-white"
+        allow="autoplay"
+      />
     </div>
   );
 }

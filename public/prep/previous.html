@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BWDB past exam questions</title>
+<meta name="claude:search" content="A practice page of past recruitment exam questions from the Bangladesh Water Development Board (পানি উন্নয়ন বোর্ড), sorted by subject: Bangla, English, Math, general knowledge, technical and written. Each MCQ shows its options and its exam and year, with the answer right under each question, and model answers for written questions. Blue river-themed study sheet, like a question bank or job-exam solution book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a26);--ink:light-dark(#0c2433,#e6f2f8);--sky:light-dark(#0f6fa8,#0b4d75);--sky2:light-dark(#e7f3fa,#0d2a3b);--acc:#ff7a1a;--mut:light-dark(#4b6676,#9fb8c6);--line:light-dark(#d3e4ee,#1e3e52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--sky);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font:700 clamp(32px,5vw,50px)/1.05 Outfit,"Hind Siliguri",sans-serif;margin:0 0 12px}
+header p{margin:0 0 10px;max-width:60ch;color:#e3f2fb}
+header svg{width:100%;height:auto;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px}
+.stats b{display:block;font:700 34px/1 Outfit,sans-serif}
+.stats span{font-size:14px;color:#cfe8f6}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:10px max(5vw,16px)}
+.tab{flex:none;font:600 16px "Hind Siliguri",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--sky2);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#1a0c00}
+.tab:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+select{font:16px "Hind Siliguri",sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+h2{font:700 clamp(26px,3.4vw,36px)/1.1 Outfit,"Hind Siliguri",sans-serif;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 18px}
+#list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+#list>li{border-top:3px solid var(--sky);background:var(--sky2);border-radius:4px;padding:14px 16px}
+.tag{font-size:13px;color:var(--mut);margin-bottom:4px}
+.q{margin:0 0 8px;font-weight:600}
+.num{color:var(--acc);margin-right:6px;font-weight:700}
+.op{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:4px 14px}
+.op li{padding:2px 0}
+.op b{color:var(--sky);margin-right:4px}
+:root[data-theme=dark] .op b{color:#7fc9f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .op b{color:#7fc9f2}}
+li:not(.show)>.ans .v,li:not(.show)>.note{display:none}
+.eye{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px 4px -6px 2px;vertical-align:middle;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer}
+.eye:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+li.show .eye .sl{display:none}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0;border-left:3px solid var(--acc);padding-left:8px}
+.empty{color:var(--mut)}
+.kh{margin-top:40px;padding-top:24px;border-top:3px solid var(--acc)}
+.akl{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+.akl>li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
+.ans{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-weight:600}
+.ans .v{font-weight:700;color:var(--sky)}
+.ans .long{display:block;font-weight:400;white-space:pre-line;color:var(--ink)}
+:root[data-theme=dark] .ans .v{color:#7fc9f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ans .v{color:#7fc9f2}}
+.akl .kq{color:var(--mut);font-size:15px}
+.akl .long{font-weight:400;white-space:pre-line}
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0}
+.exams div{border-left:4px solid var(--acc);padding:6px 12px}
+.exams b{display:block;font-family:Outfit,"Hind Siliguri",sans-serif;font-size:22px}
+.exams span{font-size:15px;color:var(--mut)}
+footer{background:var(--sky2);font-size:15px}
+footer a{color:var(--ink)}
+footer ul{padding-left:18px;margin:6px 0 0}
+.fix{position:sticky;top:0;z-index:6;background:var(--bg);box-shadow:0 6px 10px -10px rgba(0,0,0,.5)}
+.fix header{padding:10px max(5vw,16px)}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px}
+.hd h1{font:700 clamp(19px,2.6vw,26px)/1.2 Outfit,"Hind Siliguri",sans-serif;margin:0}
+.hd .stats{margin:0;gap:4px 18px}
+.hd .stats div{display:flex;align-items:baseline;gap:6px}
+.hd .stats b{display:inline;font-size:20px}
+.fix nav{position:static}
+.fix .scroll{padding-block:8px}
+.sub{padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+.sub .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.sub h2{font-size:clamp(22px,2.6vw,28px);margin:0}
+.sub .bar{margin:0}
+.fix .rstick{position:static;box-shadow:none;padding:0;margin:0;background:none}
+main.band{padding-top:20px}
+</style>
+</head>
+<body>
+<div class="fix">
+<header><div class="in hd">
+ <h1>পানি উন্নয়ন বোর্ড: বিগত পরীক্ষার প্রশ্ন</h1>
+ <div class="stats" id="stats"></div>
+</div></header>
+<nav><div class="scroll" role="tablist" id="tabs"></div></nav>
+<div class="sub"><div class="in">
+ <h2 id="h"></h2>
+ <div class="bar">
+  <label for="ex">পরীক্ষা:</label>
+  <select id="ex"></select>
+ </div>
+</div></div>
+</div>
+
+<main class="band"><div class="in">
+ <p class="lead" id="lead" hidden></p>
+ <ol id="list"></ol>
+ <div id="key"></div>
+</div></main>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in">
+ <h2>এই পাতায় যেসব পরীক্ষা আছে</h2>
+ <p class="lead">BWDB doesn't hold exams every year, only when posts open, so 10 straight years of papers don't exist. These are every set I could find with real questions, newest first.</p>
+ <div class="exams" id="exams"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+ <b>About the answers.</b> Questions and options were collected from Bangladeshi job-solution sites, not from BWDB itself, and their answer keys had some mistakes. Where I checked an answer and it was wrong, I fixed it and the orange note says so. Some questions on those sites came without options; those show the question only. Model answers for written questions are my own, as no official ones were published.
+ <ul>
+  <li><a href="https://jobstestbd.com/bwdb-exam-question-solution/">jobstestbd.com: BWDB exam question solution</a> (2018, 2019 sets)</li>
+  <li><a href="https://itmona.com/bangladesh-water-development-board-question-solution-pdf-download-2019/">itmona.com: 2019 MCQ solution and PDF</a></li>
+  <li><a href="https://dhamrai-bd.blogspot.com/2019/05/2019.html">dhamrai-bd.blogspot.com: 2019 question solution</a></li>
+  <li><a href="https://studyonlinebd.com/user/jobs-exam-date-details/?id=391">studyonlinebd.com: various posts set</a></li>
+  <li><a href="https://campustimesbd.com/archives/4108">campustimesbd.com: 2022 written exam</a></li>
+  <li><a href="https://www.ajkerbongo.com/20-bwdb-sub-assistant-engineer-2026-solution/">ajkerbongo.com: 2026 Sub-Assistant Engineer</a></li>
+  <li><a href="https://book.exambd.net/2022/10/bwdb-question-bank-pdf.html">book.exambd.net: BWDB question bank PDF</a></li>
+ </ul>
+</div></footer>
+
+<script>
+{
+const EX={
+ e26:{t:"২০২৬ · উপ-সহকারী প্রকৌশলী",d:"Sub-Assistant Engineer / Section Officer / Estimator. MCQ, 100 marks, 60 min. Feb 2026 (sources say 6 or 7 Feb). Only the first 28 questions are public."},
+ e22:{t:"২০২২ · সহকারী কমিউনিটি ডেভেলপমেন্ট (লিখিত)",d:"Assistant Community Development, written exam, 70 marks, 1 h 30 min. Oct 2022. No official answers; model answers here are my own."},
+ e19:{t:"২০১৯ · ডাটা এন্ট্রি অপারেটর / অফিস সহকারী",d:"Data Entry Operator (181 posts) and Office Assistant cum Computer Typist (66 posts). IBA, 24 May 2019. 80 MCQ: English 20, Bangla 20, Math 16, GK and computer 24. Negative marking."},
+ eva:{t:"বিভিন্ন পদ · সাল উল্লেখ নেই",d:"\"Various posts\" set on studyonlinebd.com. Year and post not given; it mentions the 2018 World Cup, so it is from 2018 or later. Options were published only for the English part."},
+ e18:{t:"২০১৮ · সহকারী পরিচালক (প্রশাসন)",d:"Assistant Director (Administrative). IBA (DU), 7 Sep 2018. MCQ 60 × 1.25 = 75 marks with negative marking, plus 25 marks written. Only some questions are public."}
+};
+const S=[
+{k:"bn",t:"বাংলা",d:"Bangla grammar and literature."},
+{k:"en",t:"English",d:"Vocabulary, prepositions, odd word out, error finding."},
+{k:"ma",t:"গণিত",d:"Math. Try each one on paper before you check the key."},
+{k:"gk",t:"সাধারণ জ্ঞান ও কম্পিউটার",d:"Bangladesh, international affairs and basic computer."},
+{k:"te",t:"কারিগরি",d:"Technical questions for engineering posts: hydraulics, irrigation, hydrology."},
+{k:"wr",t:"লিখিত",d:"Written-exam questions. Write your own answer first, then compare with the model answers in the key."},
+{k:"mn",t:"মানসিক দক্ষতা",d:"Mental ability."}
+];
+/* [exam, question, answer, note, options separated by | ] */
+const Q={
+bn:[
+["e19","হোমার কোন দেশের কবি?","ক) গ্রিস","","গ্রিস|জার্মানি|রোম|ইতালি"],
+["e19","'তিমির হননের কবি' কাকে বলা হয়?","ক) জীবনানন্দ দাশ","","জীবনানন্দ দাশ|কাজী নজরুল ইসলাম|শামসুর রাহমান|আবদুল কাদির"],
+["e19","গদ্য সাহিত্য কোন যুগের সৃষ্টি?","খ) আধুনিক যুগ","","অন্ধকার যুগ|আধুনিক যুগ|মধ্য যুগ|প্রাচীন যুগ"],
+["e19","কোন বানানটি শুদ্ধ?","ঘ) সূক্ষ্ম","","মুহুর্ত|স্বাতন্ত্র|সুচী|সূক্ষ্ম"],
+["e19","'মর্সিয়া' শব্দের অর্থ কী?","গ) শোক","","সাগর|গান|শোক|সাহিত্য"],
+["e19","কোন শব্দে নিত্য মূর্ধন্য-ণ?","খ) শাণিত","","বর্ণনা|শাণিত|হরিণ|বণ্টন"],
+["e19","'প্রৌঢ়' শব্দের সন্ধি বিচ্ছেদ?","ক) প্র + ঊঢ়","","প্র + ঊঢ়|প্র + উড়|প্রঃ + উঢ়|প্রো + উঢ়"],
+["e19","ক্ষুদ্রার্থে স্ত্রীবাচক শব্দ কোনটি?","ক) গীতিকা","","গীতিকা|হিমানী|আয়া|লেডি"],
+["e19","'এ জন্মের তরে বিদায় নিলাম' – এখানে 'তরে' কোন অর্থে?","খ) মত","","জন্যে|মত|সহকারে|ন্যায়"],
+["e19","রবীন্দ্রনাথ শরৎচন্দ্রকে কোন গ্রন্থ উৎসর্গ করেন?","খ) কালের যাত্রা","","চার অধ্যায়|কালের যাত্রা|সঞ্চিতা|শেষ লেখা"],
+["e19","'ফিকা নীল' – এর অর্থ কোনটি?","গ) ঈষৎ নীল","","ফিকা নীল যা|নীলের অভাব|ঈষৎ নীল|নীলের সদৃশ"],
+["e19","'এ পেন্সিলে ভালো লেখা হয়' – 'পেন্সিলে' কোন কারকে কোন বিভক্তি?","ঘ) করণে ৭মী","","অধিকরণে ৭মী|কর্মে ৭মী|অপাদানে ৭মী|করণে ৭মী"],
+["e19","'অন্ধিসন্ধি' বাগধারার অর্থ?","গ) গোপন তথ্য","","বেফাঁস কথা|বিশ্বাসঘাতকতা|গোপন তথ্য|ষড়যন্ত্র"],
+["e19","'Basin' এর পরিভাষা?","খ) অববাহিকা","","জলধারা|অববাহিকা|উপদ্বীপ|মৈত্রীজোট"],
+["e19","'যা উচ্চারণ করা যায় না' – এক কথায়?","ঘ) অনুচ্চার্য","","দুরুচ্চার্য|দুরপনেয়|অবরুদ্ধ|অনুচ্চার্য"],
+["e19","'সমক্ষ' এর বিপরীত শব্দ?","খ) পরোক্ষ","","প্রত্যক্ষ|পরোক্ষ|তুলনীয়|অনুক্ষ"],
+["e19","'বেগম' শব্দটি কোন ভাষা থেকে এসেছে?","খ) তুর্কি","The source key says ফারসি; Bangla grammar books list বেগম as a Turkish word.","হিন্দি|তুর্কি|ফারসি|আরবি"],
+["e19","কোন বাক্যটি শুদ্ধ?","খ) তার সকল চেষ্টা ব্যর্থ হয়েছে","The others have errors: চলাকালীন সময় (redundant), সমৃদ্ধশালী (double suffix), সবচেয়ে শ্রেষ্ঠতম (double superlative).","অনুষ্ঠান চলাকালীন সময় বৃষ্টি শুরু হয়|তার সকল চেষ্টা ব্যর্থ হয়েছে|বাংলাদেশ সমৃদ্ধশালী দেশ|আরিফ সবচেয়ে শ্রেষ্ঠতম শিল্পী"],
+["e19","'দণ্ডকারণ্য' নাটকের রচয়িতা?","ক) মুনীর চৌধুরী","","মুনীর চৌধুরী|শওকত ওসমান|আবু ইসহাক|এনামুল হক"],
+["e19","'ছোট ছোট জমি' – দ্বিরুক্ত শব্দটি কোন অর্থ প্রকাশ করে?","খ) সামান্যতা (source key)","Some guide books say আধিক্য for this kind of example; check your grammar book.","গভীরতা|সামান্যতা|সতর্কতা|আধিক্য"],
+["e18","'হস্ত' এর সমার্থক শব্দ?","গ) পাণি","","হাতি|করী|পাণি|দ্বিপ|কোনটিই নয়"],
+["e18","'ঐতিহাসিক' এর ব্যাসবাক্য?","ইতিহাস সম্পর্কিত","Options were not published."],
+["e18","'নিত্য' এর বিপরীত শব্দ?","অনিত্য","Options were not published."],
+["e18","'দ্বিরাগমন' এর সন্ধি বিচ্ছেদ?","দ্বিঃ + আগমন","Options were not published."],
+["e26","মূর্ধন্য-ষ কোন ধরনের শব্দে বসে?","খ) তৎসম","","বাংলা|তৎসম|তদ্ভব|বিদেশি"],
+["e26","কোনটি তৎসম শব্দ?","খ) ভবন","","অফিস|ভবন|স্কুল|কারখানা"],
+["e26","'অনুবাদ' শব্দে 'অনু' উপসর্গ কোন অর্থে?","ক) পশ্চাৎ","The source key says সাদৃশ্য; grammar books give পশ্চাৎ (পরে) for অনুবাদ.","পশ্চাৎ|পৌনঃপুন্য|সাদৃশ্য|সঙ্গে"],
+["e26","'কানে কানে যে কথা' – সমাসবদ্ধ পদ?","গ) কানাকানি","","গীবত|কানকথা|কানাকানি|চোগলখুরি"],
+["eva","'দুরবস্থা' – শুদ্ধ বানান কোনটি?","দুরবস্থা"],
+["eva","'ধোপা' শব্দের স্ত্রীলিঙ্গ?","ধোপানী"],
+["eva","'ম্যাও ধরা' বাগধারার অর্থ?","দায়িত্ব নেওয়া"],
+["eva","বারবার কাঁদছে যে – এক কথায়?","রোরুদ্যমান"],
+["eva","শুদ্ধ বানান কোনটি: মন্ত্রিসভা না মন্ত্রীসভা?","মন্ত্রিসভা","The source key says মন্ত্রীসভা; the standard spelling drops the ঈ-কার in compounds (মন্ত্রিসভা, মন্ত্রিপরিষদ)."],
+["eva","'লিচু' শব্দটি কোন ভাষা থেকে এসেছে?","চীনা","The source gave no answer."],
+["eva","কোন শব্দে স্বভাবত মূর্ধন্য-ণ?","পণ"],
+["eva","ড. মুহম্মদ শহীদুল্লাহ কী হিসেবে খ্যাত?","ভাষাবিজ্ঞানী"],
+["eva","'ধনধান্য পুষ্প ভরা' গানের রচয়িতা?","দ্বিজেন্দ্রলাল রায়"],
+["eva","দুই হাত সমান চলে যার – এক কথায়?","সব্যসাচী"],
+["eva","'রাত্রি' এর সমার্থক শব্দ?","যামিনী"],
+["eva","কোনটি যৌগিক স্বর?","ঐ"],
+["eva","কাজী নজরুল ইসলামের উপন্যাস কোনটি?","বাঁধনহারা"],
+["eva","রবীন্দ্রনাথ কোন গ্রন্থের জন্য নোবেল পান?","গীতাঞ্জলি (Song Offerings)"],
+["eva","কোনটি সমষ্টিবাচক বিশেষ্য?","সমিতি"]
+],
+en:[
+["e19","The economic offences wing of the police is continuing its search for the ___ directors of Home Trade.","a) absconding","","absconding|adoring|chief|laxing"],
+["e19","Trends are ___: by the time you've identified something, it's gone or changed out of all recognition.","c) ephemeral","","persistent|indestructible|ephemeral|immutable"],
+["e19","Years later, the two women meet at college and find they have a natural ___ for one another.","d) affinity","","conceal|warrant|fragile|affinity"],
+["e19","You must ___ on your actions and make sure you are doing the right thing.","d) reflect","","refer|refute|reflex|reflect"],
+["e19","You should always choose a career that ___ your interest.","d) piques","The source key says \"peaks\", the wrong spelling for this meaning. \"Pique your interest\" means make you curious.","peeks|peaks|picks|piques"],
+["e19","Find the odd word:","b) Mutinous","The others all mean stubborn; mutinous means rebellious.","Obdurate|Mutinous|Headstrong|Obstinate"],
+["e19","Find the odd word:","a) Cunning","The source key says Discerning, but the other three all mean wise or understanding; cunning means tricky.","Cunning|Discerning|Insightful|Perceptive"],
+["e19","Find the odd word:","b) Obvious","The others all mean done on purpose.","Calculated|Obvious|Intentional|Willful"],
+["e19","Find the odd word:","a) None","All the others mean confirm, so none is odd.","None|Certify|Ratify|Validate"],
+["e19","Find the odd word:","b) Disperse","Disperse means scatter; the others mean bring together.","Amass|Disperse|Merge|Consolidate"],
+["e19","Missing word: Nabid has asked me to convey his heartfelt thanks to all those who stood ___ and supported him.","d) by","","back|after|on|by"],
+["e19","Missing word: The wood abounds ___ wildlife, including badgers, foxes, shrews, butterflies and an array of birds.","b) with","","back|with|to|of"],
+["e19","Missing word: Now, however, she has grown weary ___ the media, which she knows will make capital out of her marital split.","d) of","","irritated|bored|angry|of"],
+["e19","Missing word: In order to make a creature that even vaguely resembles the comic book version, special effects are obviously necessary.","a) None","Nothing is missing.","None|of|much|to"],
+["e19","Missing word: The explosion of global trade in the postwar era is attributed ___ tariffs and other trade barriers.","a) None (source key)","The sentence really needs \"to (lower)\", which isn't offered, so \"None\" is the keyed answer.","None|into|off|of"],
+["e19","Find the error: How long does it take to get the station on foot from your house?","c) the station","It should be \"get to the station\". Sources disagree here (\"No error\" / \"your house\").","your house|on|the station|does it take"],
+["e19","Find the error: I was so angry that I took the watch broken to the jewelers to get my money back.","b) watch broken","Correct: the broken watch.","jewelers|watch broken|took|so angry"],
+["e19","Find the error: Financial problems beset many of the early museums in the US, causing its closure.","a) its","The source key says \"many of\"; museums is plural, so it must be \"their closure\".","its|early|many of|Financial"],
+["e19","Find the error: Manufacturers of consumer goods often change the styles of them products.","a) them","Correct: their products.","them|change|goods|Manufacturers"],
+["e19","Find the error: I used to be keen of all scientific subjects but now I would prefer to study art.","c) of","Correct: keen on.","I would prefer|scientific subjects|of|I used to"],
+["eva","Crime was ___ in the streets during the riots.","b) rampant","","reticent|rampant|ravishing|riveting|revolving"],
+["eva","John was ___ on being chosen leader by his teammates.","d) elated","The source key says enlightened; elated (very happy) fits the sentence.","daunted|disheartened|enlightened|elated|dejected"],
+["eva","Pay ___ to the doctor's advice.","d) heed","","respect|attention|interest|heed|none"],
+["eva","The art teacher showed which colours ___ each other.","a) complement","The source key says coordinate; colours that go well together complement each other.","complement|cooperate|compliment|coordinate|condition"],
+["eva","Sonia is quite intelligent but rather ___.","c) lazy","The source key says idealistic; \"but\" needs a contrast, so lazy fits.","idealistic|generous|lazy|optimistic|none"],
+["eva","During hibernation, bears get their ___ from stored body fat.","b) sustenance","","sanctity|sustenance|supplement|sacrilege|subsistence"],
+["e26","Which word is a conjunction?","b) But","Though is also a conjunction, but the keyed answer is But.","Quickly|But|Though|Beautiful"],
+["e26","If I ___ enough money, I would buy a car.","b) had","","have|had|have had|will have"],
+["e26","What kind of sentence is \"Close the door.\"?","d) Imperative","","Interrogative|Exclamatory|Assertive|Imperative"]
+],
+ma:[
+["e19","A rectangular billboard has area 192 sq in and perimeter 28 in. By what percent is its width less than its length?","ঘ) কোনটিই নয়","Length + width = 14 but length × width = 192 is impossible (the largest product is 7 × 7 = 49).","৩৩%|২৫%|১২৫%|কোনটিই নয়"],
+["e19","After checking 2/3 of a box of shirts, 4 were defective and 36 fine. How many of the rest must be fine for 85% of all shirts to be fine?","ক) ১৫","Checked 40 = 2/3, so total 60 and 20 left. 85% of 60 = 51, so 51 − 36 = 15.","১৫|১৭|১৯|৫১"],
+["e19","Father and son's average age is 30. In 6 years their ages will be in ratio 5:1. Son's present age?","খ) ৬","f + s = 60, f + 6 = 5(s + 6) → 6s + 24 = 60 → s = 6.","৫|৬|৮|৯"],
+["e19","A trader sold chairs and tables (a table sells for 2,750 Tk, twice as many tables as chairs). Average price per unit?","ক) ২,৫০০ টাকা (source key)","The public wording is incomplete; check the full question in the source.","২,৫০০ টাকা|২,৫৫০ টাকা|২,৬০০ টাকা|২,৭০০ টাকা"],
+["e19","A number leaves remainder 3 when divided by 11. What is the remainder when 4 times the number is divided by 11?","ক) ১","4 × 3 = 12, and 12 ÷ 11 leaves 1.","১|৩|৯|১২"],
+["e19","In a drawing contest 1/4 drew flowers, 2/5 birds, 1/9 fruit and 86 drew trees. How many students?","ঘ) ৩৬০","1/4 + 2/5 + 1/9 = 137/180, so 43/180 = 86 → 360.","১৮০|২৪০|৩২০|৩৬০"],
+["e19","47 farmers working 8 h a day finish 32 bigha in 54 days. How many hours a day must 141 farmers work to finish 96 bigha in 48 days?","গ) ৯","47·8·54·3 = 141·h·48 → h = 9.","৭|৮|৯|১০"],
+["e19","A series starts 3, 9, and every later term is the average of all terms before it. What is the 11th term?","ঘ) ৬","Third term (3+9)/2 = 6, and the average stays 6 from then on.","৫৩|৪৮|৩|৬"],
+["e19","Bashir spent 1/5 of his savings on a car, which cost 1/3 of the price of a house he bought. What part of his savings went on the house?","ঘ) ৩/৫","House = 3 × car = 3 × 1/5 = 3/5. (One source key says 1/3.)","১/৪|১/৩|২/৫|৩/৫"],
+["e19","A club collected 1,789 Tk, each member giving at least 30 Tk. At most how many members?","ঘ) ৫৯","1789 ÷ 30 = 59.6.","৩১|৪৯|৫৭|৫৯"],
+["e19","A wheel turns 1,400 times an hour. How many turns in x seconds?","খ) ৭x/১৮ বার","1400 ÷ 3600 = 7/18 per second.","১৮/৭x বার|৭x/১৮ বার|১৮x/৭ বার|৯x/১৪ বার"],
+["e19","Jewel runs a mile in 12 min 45 s, Koel in 10 min 12 s. By what percent must Jewel raise his speed to match Koel?","ঘ) কোনটিই নয় (25%)","Speed ratio 765 ÷ 612 = 1.25, so 25%. (20% is how much his time must drop, a common trap.)","১০%|২০%|১২০%|কোনটিই নয়"],
+["e19","a and b are positive integers and 5a + 3b = 17. Which can be b?","গ) ৪","a = 1 gives b = 4.","২|৩|৪|a ও c"],
+["e19","Zain alone does a job in 12 days. After 2/3 is done, Hamid finishes the rest in 7 days. How long would Hamid take for 3/7 of the job?","গ) ৯","Hamid does 1/3 in 7 days, so the whole job in 21; 3/7 × 21 = 9.","৩|৬|৯|৭"],
+["e19","Salesman A gets 360 Tk per TV plus 3% of the price; B gets 6%. At what price are the commissions equal?","ঘ) ১২,০০০ টাকা","360 + 0.03x = 0.06x → x = 12,000.","৮,৫০০ টাকা|৯,০০০ টাকা|১১,০০০ টাকা|১২,০০০ টাকা"],
+["e19","A TV's value falls to 3/4 each year. After 3 years it is worth 6,750 Tk. Starting value?","খ) ১৬,০০০ টাকা","6750 × 64/27 = 16,000.","১৮,০০০ টাকা|১৬,০০০ টাকা|১৫,০০০ টাকা|২০,০০০ টাকা"],
+["e26","A rhombus has diagonal 12 cm and height 5 cm. Area?","খ) ৬০ বর্গ সেমি (source key)","Wording on the source is incomplete.","৩০ বর্গ সেমি|৬০ বর্গ সেমি|২৫ বর্গ সেমি|১২০ বর্গ সেমি"],
+["e26","A = {2, 4, 6}, B = {4, 6, 8}. A ∩ B = ?","ক) {4, 6}","","{4, 6}|{2, 8}|{2, 4, 6, 8}|{8}"],
+["e18","Written: money is invested in two parts at 6% and 7% simple interest for 2 years, earning 354 Tk in total. How much was invested?","২,৭০০ টাকা (১,৫০০ + ১,২০০)","Check: 1,500 at 7% for 2 years = 210 and 1,200 at 6% for 2 years = 144; 210 + 144 = 354."]
+],
+gk:[
+["e19","বাংলাদেশের জাতীয় পতাকা প্রথম কোথায় উত্তোলন করা হয়?","গ) ঢাকা বিশ্ববিদ্যালয়ে","২ মার্চ ১৯৭১, কলাভবনে।","রেসকোর্স ময়দানে|কালুরঘাট বেতার কেন্দ্রে|ঢাকা বিশ্ববিদ্যালয়ে|মুজিবনগরে"],
+["e19","বাংলার প্রাচীনতম শিলালিপি (ব্রাহ্মী লিপি) কোথায় পাওয়া যায়?","ঘ) মহাস্থানগড়","","ময়নামতি|উয়ারী-বটেশ্বর|পাহাড়পুর|মহাস্থানগড়"],
+["e19","সোনাবিবির মাজার কোথায়?","গ) সোনারগাঁও","","বাগেরহাট|চাঁপাইনবাবগঞ্জ|সোনারগাঁও|কিশোরগঞ্জ"],
+["e19","পালাগান মূলত কোন অঞ্চলের?","ক) নেত্রকোনা","","নেত্রকোনা|রংপুর|চট্টগ্রাম|কুমিল্লা"],
+["e19","বাংলাদেশের একমাত্র জাতিতাত্ত্বিক জাদুঘর কোথায়?","ঘ) চট্টগ্রাম","","ঢাকা|পঞ্চগড়|রাজশাহী|চট্টগ্রাম"],
+["e19","ম্যাকাও কোন দেশের উপনিবেশ ছিল?","গ) পর্তুগাল","","ব্রাজিল|যুক্তরাজ্য|পর্তুগাল|চীন"],
+["e19","ইউরোপের একমাত্র মুসলিম সংখ্যাগরিষ্ঠ দেশ (অপশন অনুযায়ী)?","খ) আলবেনিয়া","Bosnia and Kosovo are also Muslim-majority, but they aren't options.","গ্রিস|আলবেনিয়া|তুরস্ক|মাল্টা"],
+["e19","শিল্প বিপ্লব শুরু হয় কোথায়?","ঘ) ইংল্যান্ড","","ফ্রান্স|ইতালি|জার্মানি|ইংল্যান্ড"],
+["e19","একাধিকবার নোবেল পেয়েছে কোন সংস্থা?","ঘ) রেডক্রস","রেডক্রস ৩ বার (১৯১৭, ১৯৪৪, ১৯৬৩)।","জাতিসংঘ শিশু তহবিল|আন্তর্জাতিক আণবিক শক্তি কমিশন|আন্তর্জাতিক শ্রম সংস্থা|রেডক্রস"],
+["e19","উত্তর আটলান্টিক ও ভূমধ্যসাগরকে যুক্ত করেছে কোন প্রণালী?","খ) জিব্রাল্টার","","পক|জিব্রাল্টার|বেরিং|বসফরাস"],
+["e19","মুক্তিযুদ্ধের সময় জাতিসংঘের মহাসচিব কে ছিলেন?","খ) উ থান্ট","","কুর্ট ওয়াল্ডহেইম|উ থান্ট|ট্রিগভি লি|দ্যাগ হ্যামারশোল্ড"],
+["e19","বাংলাদেশের একমাত্র কৃত্রিম ম্যানগ্রোভ বন কোথায়?","ঘ) কক্সবাজার (চকরিয়া)","","বাগেরহাট|টাঙ্গাইল|চট্টগ্রাম|কক্সবাজার"],
+["e19","বাংলাদেশের প্রথম আবিষ্কৃত গ্যাসক্ষেত্র?","হরিপুর (সিলেট, ১৯৫৫)","The options on the source page don't match this question, so they are left out."],
+["e19","২০১৯ সালে স্বাধীনতা পদক পায় কোন প্রতিষ্ঠান?","ক) বাংলাদেশ পরমাণু কৃষি গবেষণা ইনস্টিটিউট","","বাংলাদেশ পরমাণু কৃষি গবেষণা ইনস্টিটিউট|বাংলাদেশ ধান গবেষণা ইনস্টিটিউট|শিল্পকলা একাডেমি|বাংলা একাডেমি"],
+["e19","বাংলাদেশে উপকূলীয় জেলা কয়টি?","গ) ১৯টি","","১৭টি|১৮টি|১৯টি|২০টি"],
+["e19","দাবায় বাংলাদেশের প্রথম গ্র্যান্ডমাস্টার?","ঘ) নিয়াজ মোরশেদ","","রানী হামিদ|রিফাত বিন সাত্তার|জিয়াউর রহমান|নিয়াজ মোরশেদ"],
+["e19","MS Excel এ =Sum(C12:C19) – এখানে Sum কী?","গ) Function","The source key says Summation; in Excel, SUM is a function.","Summation|Formula|Function|Addition"],
+["e19","ভূপ্রকৃতি অনুসারে বাংলাদেশ কয় ভাগে বিভক্ত?","ক) ৩","পাহাড়, সোপান ও প্লাবন সমভূমি।","৩|৪|৫|৬"],
+["e19","তিতাস কোন নদীর উপনদী?","খ) মেঘনা","","পদ্মা|মেঘনা|গোমতী|কর্ণফুলী"],
+["e19","বাংলাদেশের প্রথম রপ্তানি প্রক্রিয়াকরণ অঞ্চল (EPZ)?","ঘ) চট্টগ্রাম","১৯৮৩ সালে।","মংলা|কুমিল্লা|ঢাকা|চট্টগ্রাম"],
+["e19","Personal computer এর কারিগরি নাম?","ঘ) মাইক্রো কম্পিউটার","","পিসি|মেইনফ্রেম কম্পিউটার|আইবিএম|মাইক্রো কম্পিউটার"],
+["e19","Hard disk কোন ধরনের মেমোরি?","ঘ) সহায়ক মেমোরি","","প্রাথমিক মেমোরি|চার্জ কাপলড মেমোরি|প্রধান মেমোরি|সহায়ক মেমোরি"],
+["e19","MS Word এ File, Edit, View যে লাইনে থাকে?","গ) মেনু বার","","টাইটেল বার|স্ক্রল বার|মেনু বার|টুল বার"],
+["e19","Print Screen এর জন্য কোন key?","ঘ) কোনটিই নয়","The key is PrtSc.","F6|P|S|কোনটিই নয়"],
+["e18","ম্যাপল পাতা কোন দেশের জাতীয় প্রতীক?","ঘ) কানাডা","","যুক্তরাজ্য|ফ্রান্স|সংযুক্ত আরব আমিরাত|কানাডা|কোনটিই নয়"],
+["e18","২০১৮ বিশ্বকাপে সর্বোচ্চ গোলদাতা কোন দেশের?","ক) ইংল্যান্ড (হ্যারি কেইন)","","ইংল্যান্ড|স্পেন|বেলজিয়াম|কোস্টারিকা|কোনটিই নয়"],
+["e18","২০১৭ সালে অর্থনীতিতে নোবেল পান কে?","রিচার্ড থেলার","Options were not published."],
+["e18","গ্রেট ভিক্টোরিয়া মরুভূমি কোথায়?","অস্ট্রেলিয়া","Options were not published."],
+["e26","পানামা খাল কোন দুই মহাসাগরকে যুক্ত করেছে?","গ) আটলান্টিক ও প্রশান্ত","","আটলান্টিক ও ভারত|প্রশান্ত ও আর্কটিক|আটলান্টিক ও প্রশান্ত|ভারত ও প্রশান্ত"],
+["e26","কোনটি BRICS এর সদস্য নয়?","ঘ) সিঙ্গাপুর","","ব্রাজিল|ভারত|চীন|সিঙ্গাপুর"],
+["e26","বাংলাদেশের প্রথম বাণিজ্যিক গ্যাসক্ষেত্র কোনটি (source key)?","গ) তিতাস (source key)","Books differ here: Haripur (1955) was the first gas field found. Check your guide book.","বিবিয়ানা|শাহবাজপুর|তিতাস|বাখরাবাদ"],
+["e26","২০২০ সালের অনূর্ধ্ব-১৯ বিশ্বকাপ ফাইনালে বাংলাদেশ কাকে হারায়?","গ) ভারত","","অস্ট্রেলিয়া|দক্ষিণ আফ্রিকা|ভারত|ইংল্যান্ড"],
+["eva","দক্ষিণ তালপট্টি দ্বীপ কোন নদীর মোহনায়?","হাড়িয়াভাঙ্গা"],
+["eva","WAN এর পূর্ণরূপ?","Wide Area Network"],
+["eva","ঢাকা প্রথম রাজধানী হয় কবে?","১৬১০ সালে"],
+["eva","৭ মার্চের ভাষণে বঙ্গবন্ধু কয় দফা দাবি দেন?","৪ দফা"],
+["eva","নিষিদ্ধ নগরী (Forbidden City) বলা হয় কোনটিকে?","লাসা"],
+["eva","সংবিধানের কোন অনুচ্ছেদে নাগরিকরা 'বাংলাদেশী' বলে পরিচিত?","৬(২)"],
+["eva","WMO এর সদর দপ্তর কোথায়?","জেনেভা, সুইজারল্যান্ড"],
+["eva","বিজয় কিবোর্ডে 'দ' লিখতে কোন key?","L"],
+["eva","জাতিসংঘের বর্তমান মহাসচিব কোন দেশের?","পর্তুগাল (আন্তোনিও গুতেরেস)"],
+["eva","OIC এর সদস্য দেশ কয়টি?","৫৭টি"],
+["eva","বাংলাদেশ পানি উন্নয়ন বোর্ড প্রতিষ্ঠিত হয় কবে?","১৯৭২ সালে"],
+["eva","জাতিসংঘ নিরাপত্তা পরিষদের সদস্য কয়টি?","১৫টি (৫ স্থায়ী, ১০ অস্থায়ী)"],
+["eva","বীরশ্রেষ্ঠ হামিদুর রহমানের পদবি?","সিপাহী"],
+["eva","কম্পিউটারের CPU কে আর কী বলা হয়?","প্রসেসর"]
+],
+te:[
+["e26","A solid cylinder (dia 4.2 m, height 6.4 m, specific gravity 0.76) floats upright. Distance from base to centre of buoyancy?","গ) ২.৪৩২ মিটার","Depth under water = 0.76 × 6.4 = 4.864 m; buoyancy acts at half that.","৪.৮৬৪ মিটার|৩.২০০ মিটার|২.৪৩২ মিটার|২.১২৪ মিটার"],
+["e26","Entrance head loss for a sharp-edged pipe, 16 cm dia, carrying 52 L/s?","খ) ০.১৭ মিটার","V ≈ 2.59 m/s; 0.5 × V²/2g ≈ 0.17 m.","০.৯ মিটার|০.১৭ মিটার|০.৪৩ মিটার|০.৩৪ মিটার"],
+["e26","Wetted perimeter of a rectangular channel (width and depth as given in the paper)?","গ) ১৪ মিটার (source key)","Wetted perimeter = width + 2 × depth. The figures on the source are garbled: with 10 m × 3 m it would be 16 m, which isn't an option, so the paper probably had e.g. 8 m × 3 m.","২৬ মিটার|১৩ মিটার|১৪ মিটার|২৩ মিটার"],
+["e26","Water rises in a thin glass tube with a concave surface. Why?","গ) কৌশিকতা (capillarity)","","সংকোচনশীলতা|সান্দ্রতা|কৌশিকতা|পৃষ্ঠটান"],
+["e26","Flow with Reynolds number 5,000 is?","খ) টারবুলেন্ট","","ল্যামিনার|টারবুলেন্ট|না ল্যামিনার|না টারবুলেন্ট"],
+["e26","A notch is used to measure?","ক) পানির নির্গমন (discharge)","","পানির নির্গমনের মান|পানির গভীরতা|পানির গতিবেগ|কোনোটিই নয়"],
+["e26","Command area means?","ঘ) সেচ সুবিধাপ্রাপ্ত জমির ক্ষেত্রফল","","নদীর এলাকা|বন্যাপ্রবণ এলাকা|পাহাড়ি এলাকা|সেচ সুবিধাপ্রাপ্ত জমির ক্ষেত্রফল"],
+["e26","Main result of over-extracting groundwater?","গ) Water table নিচে নেমে যাওয়া","","Water table বৃদ্ধি|পানির মান উন্নত|Water table নিচে নেমে যাওয়া|বৃষ্টি বৃদ্ধি"],
+["e26","A current meter measures?","খ) প্রবাহের বেগ","","গভীরতা|প্রবাহের বেগ|প্রবাহের দৈর্ঘ্য|কোনোটিই নয়"],
+["e26","Irrigation efficiency means?","ক) ব্যবহৃত পানির কার্যকারিতা","","ব্যবহৃত পানির কার্যকারিতা|পানির গুণমান|পানির দাম|পানির গভীরতা"],
+["e26","Main harm of waterlogging?","ক) ফসলের শিকড় পচে যাওয়া","","ফসলের শিকড় পচে যাওয়া|মাটির উর্বরতা বৃদ্ধি|উৎপাদন বৃদ্ধি|মাটির শক্তি বৃদ্ধি"],
+["e26","Catchment 2,000 ha, rainfall 200 cm a year, average runoff 1 m³/s. Runoff coefficient?","ঘ) ০.৭৯","Runoff 31.5 million m³ ÷ rain 40 million m³ ≈ 0.79. The source key says 0.62, which doesn't fit these numbers.","০.৬২|০.৬৯|০.৭২|০.৭৯"],
+["e26","Rainfall intensity counted as light rain?","খ) ০ – ২.৫ (source key)","Standard texts give light rain as up to 2.5 mm per hour.","০ – ১ সেমি|০ – ২.৫ সেমি|১ – ২৫ সেমি|১ – ৩.৫ সেমি"],
+["e26","A graph of cumulative rainfall against time is called?","গ) মাস কার্ভ (mass curve)","","হাইড্রোগ্রাফ|হায়েটোগ্রাফ|মাস কার্ভ|কোনোটিই নয়"]
+],
+wr:[
+["e22","শুদ্ধ বানান লিখুন: প্রতিদ্বন্দ্বীতা","প্রতিদ্বন্দ্বিতা","প্রতিদ্বন্দ্বী + তা = প্রতিদ্বন্দ্বিতা (ঈ-কার বদলে ই-কার)।"],
+["e22","Translate into English: \"তুমি কি জানো সে কোথায় থাকে?\"","Do you know where he lives?","In an indirect question the word order is normal: where he lives, not where does he live."],
+["e22","Fill in with prepositions: (a) We have great esteem ___ him. (b) This boy is averse ___ physical exercise. (c) She has been living in Dhaka ___ 1990.","(a) for  (b) to  (c) since"],
+["e22","WARPO এর পূর্ণরূপ লিখুন।","Water Resources Planning Organization (পানিসম্পদ পরিকল্পনা সংস্থা)"],
+["e22","কৃষি সম্প্রসারণ কী ধরনের প্রক্রিয়া?","কৃষি সম্প্রসারণ একটি অনানুষ্ঠানিক শিক্ষামূলক প্রক্রিয়া। এর মাধ্যমে কৃষকদের নতুন প্রযুক্তি, উন্নত জাত ও চাষ পদ্ধতি শেখানো হয়, যাতে তারা নিজেরা সিদ্ধান্ত নিয়ে উৎপাদন ও আয় বাড়াতে পারে। এটি দ্বিমুখী: গবেষণার ফল কৃষকের কাছে যায়, আর কৃষকের সমস্যা গবেষকের কাছে ফেরে।"],
+["e22","সামাজিকীকরণের মাধ্যমগুলো লিখুন।","১. পরিবার (প্রথম ও প্রধান মাধ্যম)\n২. সমবয়সী দল\n৩. শিক্ষাপ্রতিষ্ঠান\n৪. ধর্মীয় প্রতিষ্ঠান\n৫. গণমাধ্যম (টিভি, রেডিও, সংবাদপত্র, ইন্টারনেট)\n৬. কর্মক্ষেত্র ও রাজনৈতিক প্রতিষ্ঠান"],
+["e22","প্রেষণা চক্র (Motivation cycle) ব্যাখ্যা করুন।","প্রেষণা চক্রের ধাপ:\n১. অভাব বা চাহিদা (Need) – শরীর বা মনে কিছুর অভাব বোধ।\n২. তাড়না (Drive) – অভাব থেকে তৈরি অস্থিরতা বা শক্তি।\n৩. লক্ষ্যমুখী আচরণ (Goal-directed behaviour) – অভাব পূরণের জন্য কাজ।\n৪. লক্ষ্য অর্জন ও তৃপ্তি (Goal / Satisfaction) – চাহিদা মিটলে তাড়না কমে।\nএরপর নতুন চাহিদা তৈরি হয় এবং চক্রটি আবার শুরু হয়।"],
+["e22","সংক্ষিপ্ত প্রশ্ন: (ক) শেখ মুজিবুর রহমান কবে 'বঙ্গবন্ধু' উপাধি পান? (খ) সংবিধানে অনুচ্ছেদ কয়টি? (গ) বাংলাদেশে অভিন্ন (আন্তঃসীমান্ত) নদী কয়টি? (ঘ) মংলা বন্দর কোন নদীর তীরে?","(ক) ২৩ ফেব্রুয়ারি ১৯৬৯, রেসকোর্স ময়দানে\n(খ) ১৫৩টি\n(গ) ৫৭টি (ভারতের সাথে ৫৪টি, মিয়ানমারের সাথে ৩টি)\n(ঘ) পশুর নদী"],
+["e22","সেচের প্রকারভেদ, নিষ্কাশন পদ্ধতি এবং বাংলাদেশের পাঁচটি প্রধান সেচ প্রকল্পের নাম লিখুন।","সেচের প্রকার: ১. ভূ-পৃষ্ঠ সেচ (প্লাবন, নালা/ফারো, বেসিন, বর্ডার) ২. ফোয়ারা সেচ (Sprinkler) ৩. ড্রিপ বা বিন্দু সেচ ৪. ভূ-নিম্নস্থ সেচ\nনিষ্কাশন পদ্ধতি: ১. ভূ-পৃষ্ঠ নিষ্কাশন (খোলা নালা) ২. ভূ-নিম্নস্থ নিষ্কাশন (টাইল/পাইপ ড্রেন) ৩. উলম্ব নিষ্কাশন (নলকূপ দিয়ে পানি তোলা)\nপ্রধান সেচ প্রকল্প: ১. গঙ্গা-কপোতাক্ষ (জি-কে) প্রকল্প ২. তিস্তা ব্যারেজ প্রকল্প ৩. মুহুরী সেচ প্রকল্প ৪. মেঘনা-ধনাগোদা সেচ প্রকল্প ৫. চাঁদপুর সেচ প্রকল্প"],
+["e22","১ হেক্টর আলু জমিতে N ১১৫, P₂O₅ ৯৬ ও K₂O ১২০ কেজি/হেক্টর লাগলে কত কেজি ইউরিয়া, টিএসপি ও এমওপি লাগবে?","ইউরিয়া (৪৬% N): ১১৫ × ১০০/৪৬ = ২৫০ কেজি\nটিএসপি (৪৬% P₂O₅): ৯৬ × ১০০/৪৬ ≈ ২০৯ কেজি\nএমওপি (৬০% K₂O): ১২০ × ১০০/৬০ = ২০০ কেজি"],
+["e18","ভাবসম্প্রসারণ (৫ নম্বর): মূলভাব – মিলেমিশে কাজ করলে অসম্ভবকে সম্ভব করা যায়।","মূলভাব: ঐক্যবদ্ধ প্রচেষ্টায় কঠিন কাজও সহজ হয়ে যায়।\nসম্প্রসারিত ভাব: একা মানুষের শক্তি সীমিত। কিন্তু অনেকে একসাথে হাত মেলালে সেই শক্তি বহুগুণ বেড়ে যায়। একটি কাঠি সহজে ভাঙা যায়, অথচ একগুচ্ছ কাঠি ভাঙা প্রায় অসম্ভব। পরিবার, সমাজ ও রাষ্ট্রের উন্নতিও নির্ভর করে সবার সম্মিলিত প্রচেষ্টার ওপর। ১৯৭১ সালে সারা দেশের মানুষ এক হয়ে লড়েছিল বলেই আমরা স্বাধীনতা অর্জন করেছি। তাই বড় কোনো লক্ষ্য পূরণ করতে হলে বিভেদ ভুলে মিলেমিশে কাজ করতে হবে।"],
+["e18","Essay (10 marks): The importance of time management.","Outline you can expand:\n1. Introduction: time is limited and cannot be got back; managing it well is a key life skill.\n2. What it means: planning and controlling how you spend your hours on what matters most.\n3. Benefits: more work done in less time, less stress, better quality work, more free time, a good reputation for reliability.\n4. How to do it: set clear goals, make a daily to-do list, rank tasks by importance, avoid putting things off, limit distractions such as the phone, take short breaks.\n5. In office life: meeting deadlines builds trust with colleagues and the public.\n6. Conclusion: those who manage their time manage their life; start with small daily habits."],
+["e18","Math (10 marks): three friends share a party bill (full wording in the source).","Source answer: A gets 4,000 Tk, B gets 1,000 Tk.","The full question isn't public, so I couldn't check this one."]
+],
+mn:[]
+};
+const L=["ক","খ","গ","ঘ","ঙ"],LE=["a","b","c","d","e"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EYE=`<button class="eye" type="button" aria-label="উত্তর দেখুন" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+document.addEventListener("click",e=>{const b=e.target.closest(".eye");if(!b)return;const li=b.closest("li");const s=li.classList.toggle("show");b.setAttribute("aria-pressed",s);b.setAttribute("aria-label",s?"উত্তর লুকান":"উত্তর দেখুন")});
+let cur="bn";
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+$("stats").innerHTML=[[total,"questions"],[Object.keys(EX).length,"exams"],["2018–2026","years covered"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+$("exams").innerHTML=Object.values(EX).map(x=>`<div><b>${x.t}</b><span>${x.d}</span></div>`).join("");
+$("tabs").innerHTML=S.map(s=>`<button class="tab" role="tab" id="t-${s.k}" data-k="${s.k}">${s.t} (${Q[s.k].length})</button>`).join("");
+$("ex").innerHTML=`<option value="">সব পরীক্ষা</option>`+Object.entries(EX).map(([k,x])=>`<option value="${k}">${x.t}</option>`).join("");
+function draw(){
+ const s=S.find(x=>x.k===cur),f=$("ex").value,lt=cur==="en"?LE:L;
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===cur));
+ $("h").textContent=s.t; $("lead").textContent=s.d;
+ $("key").innerHTML="";
+ const rows=Q[cur].filter(r=>!f||r[0]===f);
+ if(cur==="mn"){$("list").innerHTML=`<p class="empty">None of the BWDB papers I found had a separate mental ability section. IBA-run exams sometimes add analytical questions inside Math, so practise series, analogies, coding-decoding, direction and blood relation questions from a general job-prep book.</p>`;return}
+ if(!rows.length){$("list").innerHTML=`<p class="empty">এই পরীক্ষা থেকে এই বিষয়ের কোনো প্রশ্ন পাওয়া যায়নি।</p>`;return}
+ $("list").innerHTML=rows.map((r,n)=>{
+  const op=r[4]?`<ol class="op">${r[4].split("|").map((o,i)=>`<li><b>${lt[i]})</b>${esc(o)}</li>`).join("")}</ol>`:"";
+  return `<li><div class="tag">${esc(EX[r[0]].t)}</div><p class="q"><span class="num">${n+1}.</span>${esc(r[1])}</p>${op}<p class="ans">উত্তর: ${EYE}<span class="v${cur==="wr"?" long":""}">${esc(r[2])}</span></p>${r[3]?`<p class="note">${esc(r[3])}</p>`:""}</li>`}).join("");
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.k;draw()}});
+$("ex").addEventListener("change",draw);
+draw();
+}
+</script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(a&&parent!==window){e.preventDefault();parent.postMessage({go:a.dataset.go},"*")}})</script>
+<script src="reader.js"></script>
+</body>
+</html>
