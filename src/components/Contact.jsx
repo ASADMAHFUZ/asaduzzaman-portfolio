@@ -66,10 +66,10 @@ export default function Contact() {
           ref.current?.classList.remove('is-invalid'),
         );
       } else {
-        setNote({ type: 'error', text: data.message || 'Could not send the message. Please try again.' });
+        setNote({ type: 'error', text: data.message || 'Sorry, your message couldn’t be sent right now. Please email me directly at mdasadujjaman101@gmail.com.' });
       }
     } catch {
-      setNote({ type: 'error', text: 'Could not send the message. Please try again.' });
+      setNote({ type: 'error', text: 'Sorry, your message couldn’t be sent right now. Please email me directly at mdasadujjaman101@gmail.com.' });
     } finally {
       setSending(false);
     }

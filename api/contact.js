@@ -40,13 +40,13 @@ export default async function handler(req, res) {
       console.error(error.message);
       return res.status(503).json({
         success: false,
-        error: "The contact form is not connected to Gmail yet.",
+        error: "Sorry, your message couldn’t be sent right now. Please email me directly at mdasadujjaman101@gmail.com.",
       });
     }
     console.error(error);
     return res.status(500).json({
       success: false,
-      error: "Could not send the message. Please try again.",
+      error: "Sorry, your message couldn’t be sent right now. Please email me directly at mdasadujjaman101@gmail.com.",
     });
   }
 }

@@ -21,7 +21,7 @@ export async function sendContactMessage(payload) {
   if (!response.ok || data.success === false) {
     return {
       success: false,
-      message: data.error || data.message || "Could not send the message. Please try again.",
+      message: data.error || data.message || "Sorry, your message couldn’t be sent right now. Please email me directly at mdasadujjaman101@gmail.com.",
     };
   }
 
