@@ -4,10 +4,13 @@ export const SERVICES = [
     slug: "product-designing",
     description: "Shaping ideas into clear, usable products",
     icon: "product",
-    summary:
-      "I turn a rough idea into a product people can understand, use, and build. The work starts with the problem, not the screen.",
-    overview:
-      "Product design here means deciding what the product is for, who it serves, and what belongs in the first version. I map the jobs people are trying to get done, cut the scope to what matters, and shape the flows before visual design locks in. The result is a product direction a team can actually follow.",
+    perspective: {
+      paragraphs: [
+        "To me, product design is the work of deciding what deserves to exist. Before any screen, I want to know who the product is for, what they are trying to get done, and what gets in their way today. If that part is fuzzy, no amount of polish will save the result.",
+        "I see a good product as a set of honest choices. It does a few things very well instead of many things halfway. My job is to find those few things, shape the path around them, and keep the team from adding what nobody asked for.",
+        "I measure success by what people can do, not by how the design looks in a presentation. When someone opens the product for the first time and reaches their goal without help, that is the moment the design worked.",
+      ],
+    },
     includes: [
       {
         title: "Problem framing",
@@ -46,10 +49,13 @@ export const SERVICES = [
     slug: "ux-ui-design",
     description: "Creating intuitive and visually compelling interfaces",
     icon: "ux",
-    summary:
-      "Interfaces that feel obvious and look considered. Research, structure, and visual design stay in one thread.",
-    overview:
-      "I design screens people can move through without a guide. That covers how a task is organized, how the interface looks, and how it behaves when someone taps, types, or gets stuck. Prototypes are used to test the path, and the final files are prepared so development can build what was designed.",
+    perspective: {
+      paragraphs: [
+        "I think of UX and UI as one conversation with the user. UX decides what should happen and in what order. UI decides how it looks and feels while it happens. When the two are designed apart, people feel the gap. When they are designed together, the product simply makes sense.",
+        "For me, a good interface is quiet. It does not ask people to learn it or remember it. Every label, spacing choice, and color should help someone understand where they are and what to do next. Beauty matters, but only when it serves that clarity.",
+        "I also care about the moments most people skip: the empty screen, the slow load, the error, the second visit. Those moments decide whether a product feels trustworthy, so I design them with the same care as the main flow.",
+      ],
+    },
     includes: [
       {
         title: "Experience structure",
@@ -88,10 +94,13 @@ export const SERVICES = [
     slug: "graphic-design",
     description: "Crafting stunning visual identities and brand assets",
     icon: "graphic",
-    summary:
-      "Visual identity and brand assets that stay recognizable from a logo to a campaign, a deck, or a social post.",
-    overview:
-      "I design the visual layer around a product or a brand: marks, color, type, and the assets people actually see. The goal is a set of pieces that feel like one voice, whether they show up on a website, a presentation, or a post. Files are delivered in a form that can be reused, not just looked at once.",
+    perspective: {
+      paragraphs: [
+        "For me, graphic design is how a brand speaks before anyone reads a word. Shape, color, and type set the tone in a second, so I treat every visual choice as part of the message, not decoration on top of it.",
+        "I believe a strong identity is a system, not a single logo. It should feel the same on a website, a social post, a slide, or a printed page. When the pieces share one voice, people start to recognize the brand without seeing its name.",
+        "I keep my graphic work simple and intentional. A design that tries to say everything says nothing. I would rather find the one idea that fits the brand and carry it with confidence across every asset.",
+      ],
+    },
     includes: [
       {
         title: "Identity",
@@ -130,10 +139,13 @@ export const SERVICES = [
     slug: "ai-development",
     description: "Building with AI tools and vibe coding",
     icon: "ai",
-    summary:
-      "Working product surfaces built with AI tools — from a designed idea to something you can open, click, and use.",
-    overview:
-      "I use AI as part of the build, not as a slide in the deck. With tools like Cursor, Claude, Gemini, NotebookLM, and Lovable, I turn a design into a working interface: pages, flows, and small products that can be tried with real content. The design still leads. The tools speed up the path from a screen to a build.",
+    perspective: {
+      paragraphs: [
+        "I see AI as the fastest bridge between a design and a real product. As a designer, I no longer have to stop at a picture of an idea. With the right tools, I can turn it into something people can open, click, and use, and learn from it much sooner.",
+        "But I believe the tools only work when taste and judgment lead them. AI can write code and suggest layouts in seconds, yet it does not know what the user needs or what the brand should feel like. That part is still the designer's job, and I check and refine everything it produces.",
+        "For me, vibe coding is not about cutting corners. It is about spending less time on repetition and more time on the decisions that matter, so a product can be tested with real people while the idea is still fresh.",
+      ],
+    },
     includes: [
       {
         title: "Design to a working build",
@@ -172,10 +184,13 @@ export const SERVICES = [
     slug: "product-management",
     description: "Guiding a product from the problem to a clear plan",
     icon: "office",
-    summary:
-      "I keep the product pointed at the outcome: what to build, what to leave out, and how the team stays aligned while it ships.",
-    overview:
-      "Product management here sits next to the design work. I frame the problem, order the work, and keep scope honest so design and build are solving the same thing. That means a clear priority, a plan the team can follow, and decisions written down before they get lost in the next meeting.",
+    perspective: {
+      paragraphs: [
+        "To me, product management is about keeping everyone pointed at the same outcome. Designers, developers, and stakeholders all bring good ideas, but a product can only hold so many at once. My role is to decide, clearly and early, what matters most right now.",
+        "I believe saying no is one of the most useful things a product person does. Every feature has a cost in time, focus, and complexity. A focused first version that ships and teaches you something is worth more than a perfect plan that never leaves the meeting room.",
+        "Because I come from design, I manage with the user in mind. A roadmap is only useful if it leads to a product people actually want to use, so I keep checking the plan against real needs and adjust when it drifts.",
+      ],
+    },
     includes: [
       {
         title: "Problem and outcome",

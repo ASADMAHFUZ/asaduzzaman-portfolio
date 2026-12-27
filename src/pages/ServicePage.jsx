@@ -56,26 +56,43 @@ export default function ServicePage({ slug }) {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-20">
         <ServiceCover service={service} />
 
-        <p className="max-w-3xl mt-10 text-lg sm:text-xl text-gray-300 leading-relaxed">{service.summary}</p>
-        <p className="max-w-3xl mt-5 text-gray-400 leading-relaxed">{service.overview}</p>
+        <div className="service-intro max-w-3xl mt-10 space-y-5">
+          {service.perspective.paragraphs.map((text, index) => (
+            <p
+              key={text.slice(0, 24)}
+              className={
+                index === 0
+                  ? 'text-lg sm:text-xl text-gray-300 leading-relaxed'
+                  : 'text-gray-400 leading-relaxed'
+              }
+            >
+              {text}
+            </p>
+          ))}
+        </div>
 
         <section className="mt-14">
           <h2 className="text-2xl font-semibold mb-6">What this includes</h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {service.includes.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-white/8 bg-[#212428] p-5"
-              >
-                <h3 className="text-white font-semibold mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">{item.text}</p>
-              </article>
+          <ol className="service-flow">
+            {service.includes.map((item, index) => (
+              <li key={item.title} className="service-flow-step">
+                <div className="service-flow-head">
+                  <span className="service-flow-num">{String(index + 1).padStart(2, '0')}</span>
+                  {index < service.includes.length - 1 && (
+                    <span className="service-flow-link" aria-hidden="true" />
+                  )}
+                </div>
+                <article className="service-flow-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         <section className="mt-14">
-          <h2 className="text-2xl font-semibold mb-6">What you receive</h2>
+          <h2 className="text-2xl font-semibold mb-6">What clients get</h2>
           <ul className="flex flex-wrap gap-3">
             {service.deliverables.map((item) => (
               <li
