@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MenuIcon } from './icons';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -109,7 +110,7 @@ export default function Navbar({ activeNav, menuOpen, setMenuOpen, onNavClick })
   return (
     <>
       <header className="w-full fixed top-0 z-50 flex justify-center pointer-events-none">
-        <nav className="pointer-events-auto mt-4 mx-4 px-2 sm:px-3 h-[56px] flex items-center rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/[0.06] overflow-hidden">
+        <nav className="pointer-events-auto mt-4 mx-4 px-3 sm:px-6 h-[56px] flex items-center rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/[0.06] overflow-hidden">
           <div className="md:hidden px-2">
             <button
               ref={toggleRef}
@@ -122,7 +123,7 @@ export default function Navbar({ activeNav, menuOpen, setMenuOpen, onNavClick })
               <MenuIcon />
             </button>
           </div>
-          <div ref={desktopListRef} className="nav-list relative hidden md:flex items-center gap-1 overflow-hidden">
+          <div ref={desktopListRef} className="nav-list relative hidden md:flex items-center gap-2 overflow-hidden">
             <span
               className={`nav-slider${pill.ready ? ' is-ready' : ''}`}
               style={{
@@ -144,6 +145,8 @@ export default function Navbar({ activeNav, menuOpen, setMenuOpen, onNavClick })
               />
             ))}
           </div>
+          <span className="nav-divider" aria-hidden="true" />
+          <ThemeToggle />
         </nav>
       </header>
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import SwipeImage from './SwipeImage';
 import { Behance, Download, Dribbble, Facebook, LinkedIn } from './icons';
 
@@ -42,62 +42,8 @@ async function downloadResume() {
   URL.revokeObjectURL(url);
 }
 
-function fitHeroRole(nameEl, roleEl) {
-  if (!nameEl || !roleEl) return;
-
-  roleEl.style.fontSize = '';
-  const nameStyle = getComputedStyle(nameEl);
-  const baseSize = parseFloat(nameStyle.fontSize);
-  if (!baseSize) return;
-
-  const range = document.createRange();
-  const textNode = nameEl.firstChild;
-  if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
-  range.selectNodeContents(textNode);
-  const lines = [...range.getClientRects()];
-  const nameBox = nameEl.getBoundingClientRect();
-  const targetWidth = Math.min(
-    lines[0] ? lines[0].width : nameBox.width,
-    nameBox.width || Number.POSITIVE_INFINITY,
-  );
-  if (!targetWidth) return;
-
-  const measure = (size) => {
-    const span = document.createElement('span');
-    span.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${nameStyle.fontStyle} ${getComputedStyle(roleEl).fontWeight} ${size}px/${nameStyle.lineHeight} ${nameStyle.fontFamily};letter-spacing:${getComputedStyle(roleEl).letterSpacing};`;
-    span.textContent = roleEl.textContent.trim();
-    document.body.appendChild(span);
-    const width = span.getBoundingClientRect().width;
-    span.remove();
-    return width;
-  };
-
-  let lo = baseSize * 0.55;
-  let hi = Math.min(baseSize * 1.35, baseSize * (window.innerWidth < 640 ? 1.05 : 1.35));
-  let best = baseSize;
-  for (let i = 0; i < 20; i += 1) {
-    const mid = (lo + hi) / 2;
-    const width = measure(mid);
-    best = mid;
-    if (Math.abs(width - targetWidth) < 0.5) break;
-    if (width < targetWidth) lo = mid;
-    else hi = mid;
-  }
-  roleEl.style.fontSize = `${best.toFixed(2)}px`;
-}
-
 export default function Hero({ onNavClick }) {
-  const nameRef = useRef(null);
-  const roleRef = useRef(null);
   const [cvBusy, setCvBusy] = useState(false);
-
-  useEffect(() => {
-    const run = () => fitHeroRole(nameRef.current, roleRef.current);
-    run();
-    window.addEventListener('resize', run);
-    document.fonts?.ready?.then(run);
-    return () => window.removeEventListener('resize', run);
-  }, []);
 
   const onDownloadCv = async (event) => {
     event.preventDefault();
@@ -147,30 +93,19 @@ export default function Hero({ onNavClick }) {
           <div className="w-full lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-3.5 sm:gap-4 md:gap-5 mt-1 sm:mt-2 lg:mt-4">
             <div className="space-y-1.5 sm:space-y-2.5 w-full max-w-2xl lg:max-w-none flex flex-col items-center lg:items-start">
               <p
-                className="text-[11px] sm:text-sm md:text-base font-medium tracking-[0.22em] sm:tracking-[0.25em] uppercase"
-                style={{ color: '#B8B8B8' }}
+                className="hero-hello text-[11px] sm:text-sm md:text-base font-medium tracking-[0.22em] sm:tracking-[0.25em] uppercase"
               >
                 Hello, I&apos;m
               </p>
               <div className="hero-identity mx-auto lg:mx-0">
-                <h1
-                  ref={nameRef}
-                  className="hero-name text-[clamp(1.7rem,1.1rem+3.2vw,3.75rem)] text-white font-extrabold tracking-tight leading-[1.12] sm:leading-[1.15]"
-                >
+                <h1 className="hero-name text-[clamp(1.7rem,1.1rem+3.2vw,3.75rem)] text-white font-extrabold tracking-tight leading-[1.12] sm:leading-[1.15]">
                   Md. Asadujjaman Mahfuz
                 </h1>
-                <h2
-                  ref={roleRef}
-                  className="hero-role text-[clamp(1.7rem,1.1rem+3.2vw,3.75rem)] font-black bg-gradient-to-r from-[#FF8D5E] via-[#FF7A59] to-[#FF6B6B] bg-clip-text text-transparent leading-[1.08] sm:leading-[1.1] tracking-tight pb-0.5 sm:pb-1"
-                >
-                  Product Designer
-                </h2>
               </div>
             </div>
 
             <p
-              className="text-[13px] sm:text-base md:text-lg max-w-[34rem] leading-relaxed font-normal px-1 sm:px-0"
-              style={{ color: '#B8B8B8' }}
+              className="hero-desc text-[13px] sm:text-base md:text-lg max-w-[34rem] leading-relaxed font-normal px-1 sm:px-0"
             >
               Crafting human-centered digital products with 3+ years of experience across web, mobile,
               and interactive platforms. I combine user research, design strategy, and agile execution to

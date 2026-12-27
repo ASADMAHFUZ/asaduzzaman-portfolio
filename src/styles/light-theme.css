@@ -1,0 +1,327 @@
+/* Light theme: active when <html> has the class "theme-light" (set in src/lib/theme.js). */
+
+html.theme-light,
+html.theme-light body {
+  background: #f6f7f9;
+  color: #1f2328;
+}
+
+/* Surfaces */
+html.theme-light [class~="bg-[#1a1d21]"],
+html.theme-light [class~="bg-[#161618]"],
+html.theme-light [class~="bg-[#141618]"],
+html.theme-light [class~="bg-[#0a0a0a]"] {
+  background-color: #f6f7f9 !important;
+}
+
+html.theme-light [class~="bg-[#212428]"],
+html.theme-light [class~="bg-[#1e2024]"],
+html.theme-light [class~="bg-[#1c1e22]"],
+html.theme-light [class~="bg-[#1a1c1e]"] {
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 30px rgba(17, 24, 39, 0.07);
+}
+
+html.theme-light [class*="bg-white/10"] {
+  background-color: rgba(17, 24, 39, 0.05) !important;
+}
+
+html.theme-light [class*="bg-black/50"] {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Text */
+html.theme-light .text-white {
+  color: #111827 !important;
+}
+
+html.theme-light .text-gray-300 {
+  color: #374151 !important;
+}
+
+html.theme-light .text-gray-400 {
+  color: #4b5563 !important;
+}
+
+html.theme-light .text-gray-500,
+html.theme-light .text-gray-600 {
+  color: #6b7280 !important;
+}
+
+/* Text on the orange gradient buttons stays white */
+html.theme-light [class~="from-[#FF8D5E]"].text-white,
+html.theme-light [class~="from-[#FF8D5E]"] .text-white,
+html.theme-light [class~="from-[#FF7A57]"].text-white,
+html.theme-light [class~="from-[#FF6B6B]"].text-white,
+html.theme-light [class~="hover:from-[#FF8D5E]"].text-white:hover {
+  color: #ffffff !important;
+}
+
+/* Borders */
+html.theme-light [class*="border-white/10"],
+html.theme-light [class*="border-white/15"],
+html.theme-light [class*="border-white/20"] {
+  border-color: rgba(17, 24, 39, 0.1) !important;
+}
+
+/* Grid pattern backgrounds */
+html.theme-light [class*="#ffffff06"] {
+  background-image: linear-gradient(to right, #0000000a 1px, transparent 1px),
+    linear-gradient(to bottom, #0000000a 1px, transparent 1px) !important;
+}
+
+/* Footer */
+html.theme-light .site-footer,
+html.theme-light .footer-brand {
+  background: #eef0f3;
+}
+
+html.theme-light .footer-brand-fade {
+  background: linear-gradient(180deg, rgba(238, 240, 243, 0) 0%, rgba(238, 240, 243, 0.6) 35%, rgba(238, 240, 243, 0.95) 70%, #eef0f3 100%);
+}
+
+html.theme-light .footer-mega-name {
+  color: #c9ccd2;
+}
+
+html.theme-light .footer-top-btn {
+  border-color: rgba(17, 24, 39, 0.15);
+}
+
+html.theme-light .footer-copy-bar {
+  background: #e3e6ea;
+}
+
+html.theme-light .footer-copy-bar p {
+  color: #374151;
+}
+
+html.theme-light .dino-ground-line::before {
+  background: linear-gradient(90deg, rgba(246, 247, 249, 0.92) 77%, transparent);
+}
+
+html.theme-light .dino-ground-line::after {
+  background: linear-gradient(90deg, transparent, rgba(246, 247, 249, 0.92) 77%);
+}
+
+/* Theme switch in the navbar (both themes) */
+.nav-divider {
+  width: 1px;
+  height: 22px;
+  margin: 0 14px 0 22px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: #ff8d5e;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 141, 94, 0.12);
+  transform: rotate(-12deg);
+}
+
+.hero-desc {
+  color: #b8b8b8;
+}
+
+html.theme-light .nav-divider {
+  background: rgba(17, 24, 39, 0.12);
+}
+
+html.theme-light .hero-desc {
+  color: #4b5563;
+}
+
+/* Navbar glass */
+html.theme-light header nav {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+  border-color: rgba(17, 24, 39, 0.08) !important;
+  box-shadow: 0 6px 24px rgba(17, 24, 39, 0.08);
+}
+
+html.theme-light .nav-link.is-active .nav-label {
+  color: #fff !important;
+}
+
+html.theme-light .drawer-panel {
+  background: #ffffff;
+}
+
+/* Remaining translucent white-on-dark layers */
+html.theme-light [class*="bg-white/[0.0"],
+html.theme-light [class*="bg-white/5"],
+html.theme-light [class*="bg-white/10"] {
+  background-color: rgba(17, 24, 39, 0.04) !important;
+}
+
+html.theme-light [class*="border-white/"] {
+  border-color: rgba(17, 24, 39, 0.1) !important;
+}
+
+html.theme-light .text-white\/80,
+html.theme-light .text-white\/90 {
+  color: #1f2937 !important;
+}
+
+/* Translucent dark cards (contact cards, hero badge) */
+html.theme-light [class*="bg-[#161618]/"],
+html.theme-light [class*="bg-[#1a1d21]/"] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08) !important;
+}
+
+/* Contact section */
+html.theme-light .contactUsBg {
+  background-color: #f6f7f9;
+}
+
+html.theme-light .contactUsBg-overlay {
+  background: rgba(246, 247, 249, 0.94);
+}
+
+html.theme-light .contact-social-btn {
+  background: #fff;
+  border-color: rgba(17, 24, 39, 0.12);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06);
+}
+
+html.theme-light .contact-social-btn svg {
+  color: #374151 !important;
+}
+
+html.theme-light .contact-social-btn:hover svg {
+  color: #fff !important;
+}
+
+/* In Tailwind's layer so these beat its !important utility classes */
+@layer utilities {
+  html.theme-light .form-field {
+    background-color: #fff !important;
+    border-color: rgba(17, 24, 39, 0.12) !important;
+    color: #111827 !important;
+  }
+
+  html.theme-light .form-field::placeholder {
+    color: #9ca3af !important;
+  }
+}
+
+html.theme-light [class*="border-white/[0.08]"] {
+  border-color: rgba(17, 24, 39, 0.1) !important;
+}
+
+/* White-only logos need to turn dark on light backgrounds */
+html.theme-light img[src*="framer"] {
+  filter: invert(1) !important;
+}
+
+html.theme-light svg[fill="#F2F2F2"] {
+  fill: #111827;
+}
+
+/* Orange buttons: text and icons are always white (kept last so it wins) */
+html.theme-light [class~="from-[#FF8D5E]"][class*="bg-gradient"]:not([class*="bg-clip-text"]),
+html.theme-light [class~="from-[#FF8D5E]"][class*="bg-gradient"]:not([class*="bg-clip-text"]) *,
+html.theme-light [class~="from-[#FF7A57]"],
+html.theme-light [class~="from-[#FF7A57]"] *,
+html.theme-light [class~="from-[#FF6B6B]"][class*="bg-gradient"]:not([class*="bg-clip-text"]),
+html.theme-light [class~="from-[#FF6B6B]"][class*="bg-gradient"]:not([class*="bg-clip-text"]) *,
+html.theme-light [class~="bg-[#FF8D5E]"],
+html.theme-light [class~="bg-[#FF8D5E]"] *,
+html.theme-light [class~="bg-[#FF6B6B]"],
+html.theme-light [class~="bg-[#FF6B6B]"] *,
+html.theme-light .footer-prep-btn:hover,
+html.theme-light .footer-prep-btn:hover *,
+html.theme-light [class~="hover:from-[#FF8D5E]"]:hover,
+html.theme-light [class~="hover:from-[#FF8D5E]"]:hover * {
+  color: #ffffff !important;
+}
+
+/* Plain links/buttons that turn "white" on hover would vanish on light: use dark instead */
+html.theme-light [class~="hover:text-white"]:hover:not([class*="from-[#"]) {
+  color: #111827 !important;
+}
+
+/* Social icons use their real brand colours on light */
+html.theme-light a[href*="facebook.com"] { --brand: #1877f2; }
+html.theme-light a[href*="linkedin.com"] { --brand: #0a66c2; }
+html.theme-light a[href*="behance.net"] { --brand: #1769ff; }
+html.theme-light a[href*="dribbble.com"] { --brand: #ea4c89; }
+html.theme-light a[href*="instagram.com"] { --brand: #e4405f; }
+
+html.theme-light a[aria-label][href*="facebook.com"],
+html.theme-light a[aria-label][href*="linkedin.com"],
+html.theme-light a[aria-label][href*="behance.net"],
+html.theme-light a[aria-label][href*="dribbble.com"],
+html.theme-light a[aria-label][href*="instagram.com"] {
+  color: var(--brand) !important;
+  background-color: #fff !important;
+}
+
+html.theme-light a[aria-label][href*="facebook.com"] svg,
+html.theme-light a[aria-label][href*="linkedin.com"] svg,
+html.theme-light a[aria-label][href*="behance.net"] svg,
+html.theme-light a[aria-label][href*="dribbble.com"] svg,
+html.theme-light a[aria-label][href*="instagram.com"] svg {
+  color: var(--brand) !important;
+}
+
+/* On hover the icon box fills with the brand colour and the logo turns white */
+html.theme-light a[aria-label][href*="facebook.com"]:hover,
+html.theme-light a[aria-label][href*="linkedin.com"]:hover,
+html.theme-light a[aria-label][href*="behance.net"]:hover,
+html.theme-light a[aria-label][href*="dribbble.com"]:hover,
+html.theme-light a[aria-label][href*="instagram.com"]:hover {
+  background: var(--brand) !important;
+  border-color: transparent !important;
+}
+
+html.theme-light a[aria-label][href*="facebook.com"]:hover svg,
+html.theme-light a[aria-label][href*="linkedin.com"]:hover svg,
+html.theme-light a[aria-label][href*="behance.net"]:hover svg,
+html.theme-light a[aria-label][href*="dribbble.com"]:hover svg,
+html.theme-light a[aria-label][href*="instagram.com"]:hover svg {
+  color: #fff !important;
+}
+
+/* Project card hover buttons (Website / Figma / Behance on the image) */
+html.theme-light button[title^="View on"] {
+  background: #ffffff !important;
+  border-color: transparent !important;
+  color: #111827 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+html.theme-light button[title^="View on"] svg {
+  color: #111827 !important;
+}
+
+html.theme-light button[title^="View on"]:hover {
+  background: linear-gradient(135deg, #ff8d5e, #ff6b6b) !important;
+}
+
+html.theme-light button[title^="View on"]:hover svg {
+  color: #ffffff !important;
+}
+
+/* No coloured glows in either theme: plain backgrounds */
+.pointer-events-none.rounded-full[class*="blur-"] {
+  display: none !important;
+}
+
+/* "Hello, I'm" above the name: site orange in both themes */
+.hero-hello {
+  color: #ff8d5e;
+  font-weight: 600;
+}
