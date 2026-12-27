@@ -147,8 +147,36 @@
 
 .footer-copy-bar {
   background: #34353a;
-  padding: 14px 16px;
-  text-align: center;
+  padding: 12px clamp(16px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-prep-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 141, 94, 0.55);
+  color: #ff8d5e;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.footer-prep-btn:hover,
+.footer-prep-btn:focus-visible {
+  background: linear-gradient(90deg, #ff8d5e, #ff6b6b);
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .footer-copy-bar p {
@@ -178,6 +206,11 @@
   .footer-top-btn {
     width: 48px;
     height: 48px;
+  }
+
+  .footer-copy-bar {
+    justify-content: center;
+    text-align: center;
   }
 
   .footer-copy-bar p {

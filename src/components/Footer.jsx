@@ -1,3 +1,5 @@
+import { navigateTo } from '../lib/navigate';
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -32,6 +34,22 @@ export default function Footer() {
             {year}
           </span>
         </p>
+        <a
+          href="/my-preparation"
+          className="footer-prep-btn"
+          onClick={(event) => {
+            event.preventDefault();
+            navigateTo('/my-preparation');
+          }}
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"
+            />
+          </svg>
+          My Preparation
+        </a>
       </div>
     </footer>
   );

@@ -5,6 +5,7 @@ import LoggistickPage from './pages/LoggistickPage';
 import ServicePage from './pages/ServicePage';
 import ProjectPage from './pages/ProjectPage';
 import VanjaPage from './pages/VanjaPage';
+import PreparationPage from './pages/PreparationPage';
 
 export default function App() {
   const [path, setPath] = useState(getPath);
@@ -14,6 +15,10 @@ export default function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  if (path === '/my-preparation') {
+    return <PreparationPage />;
+  }
 
   if (path === '/projects/loggistick') {
     return <LoggistickPage />;
