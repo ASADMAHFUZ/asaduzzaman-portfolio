@@ -73,19 +73,6 @@ export default function Hero({ onNavClick }) {
         style={{ opacity: 0.16 }}
       />
       <div className="absolute -bottom-10 right-0 w-[min(55vw,300px)] aspect-square rounded-full bg-[#54A7C3]/8 blur-[100px] sm:blur-[120px] pointer-events-none" />
-      <div
-        className="absolute right-4 sm:right-8 lg:right-12 xl:right-16 top-20 sm:top-24 lg:top-24 h-[55%] lg:h-[70%] max-h-[calc(100svh-180px)] w-auto select-none pointer-events-none z-0 hidden lg:block"
-        style={{ opacity: 0.18 }}
-      >
-        <img
-          alt=""
-          width="849"
-          height="1788"
-          className="h-full w-auto object-contain brightness-125"
-          src="/images/bannerBg.00b49efe.png"
-          aria-hidden="true"
-        />
-      </div>
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex-1 flex items-center justify-center relative z-10 py-2 sm:py-4 md:py-6 lg:py-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 md:gap-10 lg:gap-8 xl:gap-12 items-center w-full">
@@ -147,6 +134,20 @@ export default function Hero({ onNavClick }) {
           {/* Portrait */}
           <div className="w-full lg:col-span-5 flex items-center justify-center relative mt-2 sm:mt-4 lg:mt-0">
             <div className="relative w-[min(78vw,280px)] sm:w-[min(70vw,360px)] md:w-[min(58vw,400px)] lg:w-[min(100%,460px)] xl:w-[500px] flex items-center justify-center mx-auto lg:-translate-x-6 xl:-translate-x-14">
+              {/* Typography, anchored to the portrait so the gap stays the same on every screen width */}
+              <div
+                className="absolute top-1/2 -translate-y-1/2 h-[104%] left-[62%] xl:left-[64%] min-[87.5rem]:left-[79%] w-max select-none pointer-events-none hidden lg:block"
+                style={{ opacity: 0.18 }}
+              >
+                <img
+                  alt=""
+                  width="849"
+                  height="1788"
+                  className="h-full w-auto max-w-none object-contain brightness-125"
+                  src="/images/bannerBg.00b49efe.png"
+                  aria-hidden="true"
+                />
+              </div>
               <div className="absolute inset-0 m-auto w-[92%] aspect-square max-w-[440px] rounded-full border border-white/[0.07] pointer-events-none" />
               <div className="absolute inset-0 m-auto w-[76%] aspect-square max-w-[370px] rounded-full border border-dashed border-[#FF8D5E]/20 pointer-events-none" />
               <div className="absolute inset-0 m-auto w-[80%] aspect-square max-w-[400px] rounded-full bg-gradient-to-tr from-[#FF8D5E]/25 via-[#FF6B6B]/15 to-transparent blur-3xl pointer-events-none" />
