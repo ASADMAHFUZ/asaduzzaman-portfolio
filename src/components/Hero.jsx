@@ -146,7 +146,7 @@ export default function Hero({ onNavClick }) {
 
           {/* Portrait */}
           <div className="w-full lg:col-span-5 flex items-center justify-center relative mt-2 sm:mt-4 lg:mt-0">
-            <div className="relative w-[min(78vw,280px)] sm:w-[min(70vw,360px)] md:w-[min(58vw,400px)] lg:w-[min(100%,460px)] xl:w-[500px] flex items-center justify-center mx-auto">
+            <div className="relative w-[min(78vw,280px)] sm:w-[min(70vw,360px)] md:w-[min(58vw,400px)] lg:w-[min(100%,460px)] xl:w-[500px] flex items-center justify-center mx-auto lg:-translate-x-6 xl:-translate-x-14">
               <div className="absolute inset-0 m-auto w-[92%] aspect-square max-w-[440px] rounded-full border border-white/[0.07] pointer-events-none" />
               <div className="absolute inset-0 m-auto w-[76%] aspect-square max-w-[370px] rounded-full border border-dashed border-[#FF8D5E]/20 pointer-events-none" />
               <div className="absolute inset-0 m-auto w-[80%] aspect-square max-w-[400px] rounded-full bg-gradient-to-tr from-[#FF8D5E]/25 via-[#FF6B6B]/15 to-transparent blur-3xl pointer-events-none" />
