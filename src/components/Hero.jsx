@@ -153,7 +153,7 @@ export default function Hero({ onNavClick }) {
 
               <div className="relative z-10 w-full flex justify-center items-end float-portrait">
                 <div
-                  className="relative w-[88%] sm:w-[90%] lg:w-[92%]"
+                  className="relative shrink-0 w-full sm:w-[102%] lg:w-[105%]"
                   style={{
                     maskImage:
                       'linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 98%)',
