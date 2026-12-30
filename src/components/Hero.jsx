@@ -165,7 +165,7 @@ export default function Hero({ onNavClick }) {
                     alt="Md. Asadujjaman Mahfuz - UX/UI Designer"
                     width="900"
                     height="1000"
-                    className="w-full h-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)]"
+                    className="w-full h-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.15)]"
                     src="/images/profileImage.e9dfdee2.png"
                     decoding="async"
                   />
