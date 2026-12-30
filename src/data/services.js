@@ -45,7 +45,7 @@ export const SERVICES = [
     tools: ["Figma", "Miro", "Framer", "Notion", "NotebookLM"],
   },
   {
-    title: "UX/UI Engineer",
+    title: "UX/UI Engineering",
     slug: "ux-ui-design",
     description: "Creating intuitive and visually compelling interfaces",
     icon: "ux",
